@@ -29,7 +29,8 @@
 
   --max: 1320px;
   --gutter: 20px;
-  --edge: max(var(--gutter), (100vw - var(--max)) / 2);
+  /* Lines text in full-width blocks up with .container. cqw, not vw: vw counts the scrollbar. */
+  --edge: max(var(--gutter), (100cqw - var(--max)) / 2);
   --space: clamp(4rem, 8vw, 7.5rem);
   --header: 76px;
   color-scheme: light;
@@ -130,25 +131,32 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 
 /* ---------- Home: the rail ----------
    Radio buttons drive the open look, so arrow keys work. The panel takes the colour of
-   whichever garment is open. */
+   whichever garment is open. No head is ever cut: up to 1023px every photo is shown whole
+   (open look plus four small ones beside it); above that the closed looks are strips, each
+   at least as wide as its model's head (--w) and centred on it (--x). */
 
-.rail-hero { display: grid; background: var(--fabric); color: #fff; transition: background-color 0.5s; }
+.rail-hero { display: grid; container-type: inline-size; background: var(--fabric); color: #fff; transition: background-color 0.5s; }
 .rail-text { padding: clamp(2rem, 5vw, 4rem) var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
 .rail-text h1 { margin-bottom: 0.35em; }
 .rail-credit { margin: 1.75rem 0 0; font-size: 1rem; }
-.rail { display: flex; margin: 0; padding: 0; border: 0; min-width: 0; height: 62svh; min-height: 400px; background: var(--studio); order: -1; }
-.look { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; cursor: pointer; transition: flex-grow 0.5s cubic-bezier(0.3, 0, 0.1, 1); }
-.look:has(:checked) { flex-grow: 7; cursor: default; }
+.rail-stage { background: var(--studio); order: -1; }
+.rail { display: grid; grid-template: repeat(4, minmax(0, 1fr)) / 4fr 1fr; width: min(100%, 62svh, 640px); min-width: min(100%, 320px); aspect-ratio: 5 / 6; margin: 0 auto; padding: 0; border: 0; }
+.look { min-width: 0; min-height: 0; position: relative; overflow: hidden; cursor: pointer; }
+.look:has(:checked) { grid-area: 1 / 1 / -1 / 2; cursor: default; }
 .look input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
 .look:has(:focus-visible) { outline: 3px solid #fff; outline-offset: -6px; }
 .look picture, .look img { height: 100%; width: 100%; }
-.look img { object-fit: cover; object-position: var(--x) 50%; }
-.look:not(:has(:checked)):hover { flex-grow: 1.5; }
-@media (min-width: 900px) {
-  .rail-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: calc(100svh - var(--header)); min-height: 620px; max-height: 1000px; }
+.look img { object-fit: cover; }
+@media (min-width: 1024px) {
+  .rail-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: clamp(560px, 100svh - var(--header), min(1000px, 55vw)); }
   .rail-text { padding-left: var(--edge); }
-  .rail { order: 0; height: auto; min-height: 0; }
-  .look:has(:checked) { flex-grow: 5; }
+  .rail-text h1 { font-size: clamp(3rem, min(5vw, 11svh), 4.7rem); }
+  .rail-stage { order: 0; container-type: size; }
+  .rail { display: flex; width: auto; height: 100%; aspect-ratio: auto; }
+  .look { flex: 1 0 calc(var(--w) * 1cqh); transition: flex 0.5s cubic-bezier(0.3, 0, 0.1, 1); }
+  .look:has(:checked) { flex: 0 1 66.7cqh; } /* the full width of a 2:3 photo */
+  .look img { object-position: clamp(100%, 50% + (50 - var(--x)) * 0.667cqh, 0%) 0; }
+  .look:not(:has(:checked)):hover { flex-grow: 1.5; }
 }
 
 .intro { padding-block: var(--space); }
@@ -174,19 +182,20 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 
 /* ---------- Colour block: half photo, half fabric ---------- */
 
-.block { display: grid; background: var(--fabric); color: var(--on, #fff); }
-.block-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+.block { display: grid; container-type: inline-size; background: var(--fabric); color: var(--on, #fff); }
+/* Cropped photos lose their lower edge, never the top: the models' heads stay in. */
+.block-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; aspect-ratio: 4 / 5; }
 .block-text { padding: clamp(2.5rem, 7vw, 6rem) var(--gutter); align-self: center; }
 .block-text > :last-child { margin-bottom: 0; }
 @media (min-width: 900px) {
   .block { grid-template-columns: 1fr 1fr; }
-  .block-photo img { max-height: 900px; min-height: 100%; }
+  .block-photo img { max-height: max(900px, 36vw); min-height: 100%; }
   .block-text { padding-inline: clamp(3rem, 6vw, 6rem) var(--edge); }
   .block.flip .block-photo { order: 2; }
   .block.flip .block-text { padding-inline: var(--edge) clamp(3rem, 6vw, 6rem); }
 }
-.pos-top img { object-position: 50% 0; }
 .pos-left img { object-position: 28% 50%; }
+.pos-upper img { object-position: 50% 12%; } /* for photos with a lot of space above the head */
 
 .cobalt { --fabric: var(--cobalt); }
 .petrol { --fabric: var(--petrol); }
@@ -209,9 +218,9 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 .page-head h2 { margin-top: 3rem; }
 .jump { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-top: 2rem; }
 @media (min-width: 900px) {
-  .page-head { height: calc(100svh - var(--header)); min-height: 600px; max-height: 860px; }
-  .page-head .block-photo { min-height: 0; }
-  .page-head .block-photo img { aspect-ratio: auto; min-height: 0; }
+  .page-head { min-height: max(24vw, clamp(600px, 100svh - var(--header), 860px)); } /* grows with its text */
+  .page-head .block-photo { position: relative; }
+  .page-head .block-photo:not(.portrait) img { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; }
 }
 
 /* ---------- Photos shown whole ----------
@@ -232,7 +241,7 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 
 .patchwork { list-style: none; margin: 0; padding: 0; display: grid; }
 .patch a { display: grid; height: 100%; text-decoration: none; background: var(--fabric); color: var(--on); }
-.patch img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.patch img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; }
 .patch-text { padding: clamp(1.5rem, 2.4vw, 2.25rem); display: flex; flex-direction: column; }
 .patch-text p { font-size: 1.05rem; }
 .patch-more { margin-top: auto; text-decoration: underline dashed 1.5px; text-underline-offset: 0.3em; }

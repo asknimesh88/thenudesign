@@ -20,13 +20,14 @@ const col = c.collection;
 const ui = UI[locale];
 const credit = CREDITS['collection-2026'];
 const makeup = MAKEUP['collection-2026'];
-// The rail: each look with its fabric colour and where the garment sits in the photo.
+// The rail: each look with its fabric colour, the middle of the model's head (x, % of the
+// photo's width) and the strip width that shows the whole head (w, % of the rail's height).
 const rail = [
-  { name: 'thenu-design-cobalt-blue-strapless-gown-floral-applique', fabric: 'var(--cobalt)', x: '42%' },
-  { name: 'thenu-design-red-organza-gown-puff-sleeves-portrait', fabric: 'var(--red)', x: '69%' },
-  { name: 'thenu-design-teal-halter-gown-back-bow', fabric: 'var(--petrol)', x: '56%' },
-  { name: 'thenu-design-mustard-floral-dress-in-motion', fabric: 'var(--mustard)', x: '45%' },
-  { name: 'thenu-design-pink-bronze-draped-gown-tulle-collar', fabric: 'var(--raspberry)', x: '42%' },
+  { name: 'thenu-design-cobalt-blue-strapless-gown-floral-applique', fabric: 'var(--cobalt)', x: 42.5, w: 13 },
+  { name: 'thenu-design-red-organza-gown-puff-sleeves-portrait', fabric: 'var(--red)', x: 71, w: 21.5 },
+  { name: 'thenu-design-teal-halter-gown-back-bow', fabric: 'var(--petrol)', x: 56, w: 12.5 },
+  { name: 'thenu-design-mustard-floral-dress-in-motion', fabric: 'var(--mustard)', x: 43, w: 13 },
+  { name: 'thenu-design-pink-bronze-draped-gown-tulle-collar', fabric: 'var(--raspberry)', x: 45, w: 16 },
 ];
 // Same order as the services in content.ts; matched to each service photo.
 const patches = ['mint', 'lilac', 'sand', 'leaf'];
@@ -51,17 +52,19 @@ const collectionUrl = `${ROUTES.portfolio[locale]}#collection-2026`;
         )
       }
     </div>
-    <fieldset class="rail">
-      <legend class="visually-hidden">{col.heading}</legend>
-      {
-        rail.map((look, i) => (
-          <label class="look" style={`--x: ${look.x}`}>
-            <input type="radio" name="look" value={look.fabric} checked={i === 0} aria-label={photo(look.name).alt[locale]} />
-            <Photo name={look.name} locale={locale} width={660} sizes="(min-width: 900px) 45vw, 100vw" priority={i === 0} />
-          </label>
-        ))
-      }
-    </fieldset>
+    <div class="rail-stage">
+      <fieldset class="rail">
+        <legend class="visually-hidden">{col.heading}</legend>
+        {
+          rail.map((look, i) => (
+            <label class="look" style={`--x: ${look.x}; --w: ${look.w}`}>
+              <input type="radio" name="look" value={look.fabric} checked={i === 0} aria-label={photo(look.name).alt[locale]} />
+              <Photo name={look.name} locale={locale} width={660} sizes="(min-width: 1024px) 45vw, 80vw" priority={i === 0} />
+            </label>
+          ))
+        }
+      </fieldset>
+    </div>
   </section>
 
   <section class="container intro">
@@ -99,7 +102,7 @@ const collectionUrl = `${ROUTES.portfolio[locale]}#collection-2026`;
   </div>
 
   <section class="block flip petrol on-colour">
-    <Photo class="block-photo pos-top" name="thenu-design-teal-and-red-organza-gowns-duo" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
+    <Photo class="block-photo" name="thenu-design-teal-and-red-organza-gowns-duo" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
     <div class="block-text">
       <h2>{col.madeToMeasureHeading}</h2>
       <p class="lead">{col.madeToMeasure}</p>

@@ -21,7 +21,7 @@ const { locale, title, intro, photo: name, whole = false, fabric } = Astro.props
 
 <section class:list={['block page-head flip', fabric, { 'on-colour': fabric !== 'grey' }]}>
   <Photo
-    class={whole ? 'block-photo portrait' : 'block-photo'}
+    class={whole ? 'block-photo portrait' : 'block-photo pos-upper'}
     name={name}
     locale={locale}
     width={960}
