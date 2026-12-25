@@ -7,7 +7,7 @@ import { ROUTES } from '../i18n/routes';
 import { PAGES } from '../i18n/pages';
 import { CONTENT } from '../i18n/content';
 import { UI } from '../i18n/ui';
-import { collection, large, CREDITS, MAKEUP, type Collection } from '../data/photos';
+import { collection, large, ALBUMS, CREDITS, MAKEUP, type Collection } from '../data/photos';
 import { abs, gallerySchema } from '../lib/schema';
 
 interface Props {
@@ -18,7 +18,13 @@ const { locale } = Astro.props;
 const page = PAGES.portfolio[locale];
 const c = CONTENT[locale];
 const ui = UI[locale];
-const order: Collection[] = ['collection-2026', 'summer-2025'];
+const order: Collection[] = ['collection-2026', 'forest', 'butterfly-lace', 'summer-2025'];
+// Background of each section, matched to its photos.
+const looks: Partial<Record<Collection, string>> = {
+  'collection-2026': 'studio',
+  forest: 'fabric petrol on-colour',
+  'butterfly-lace': 'fabric sand',
+};
 const url = abs(ROUTES.portfolio[locale]);
 
 const schema = await Promise.all(
@@ -50,11 +56,15 @@ const schema = await Promise.all(
 ---
 
 <Base locale={locale} route="portfolio" image="thenu-design-2026-collection-group" schema={schema}>
-  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" fabric="red" />
+  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" fabric="red">
+    <nav class="jump" aria-label={page.eyebrow}>
+      {order.map((id) => <a href={`#${id}`}>{c.portfolio.collections[id].heading}</a>)}
+    </nav>
+  </PageHead>
 
   {
     order.map((id) => (
-      <section class={id === 'collection-2026' ? 'studio' : undefined} id={id}>
+      <section class={looks[id]} id={id}>
         <header class="container collection-head">
           <h2>{c.portfolio.collections[id].heading}</h2>
           <div>
@@ -86,7 +96,7 @@ const schema = await Promise.all(
           </div>
         </header>
         <div class={id === 'collection-2026' ? undefined : 'container gallery-end'}>
-          <Gallery photos={collection(id)} locale={locale} />
+          <Gallery photos={collection(id)} locale={locale} rows={ALBUMS[id]} />
         </div>
       </section>
     ))

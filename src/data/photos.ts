@@ -11,7 +11,7 @@ import type { Locale } from '../site.config';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/**/*.jpg', { eager: true });
 
-export type Collection = 'collection-2026' | 'summer-2025' | 'portrait';
+export type Collection = 'collection-2026' | 'summer-2025' | 'forest' | 'butterfly-lace' | 'portrait';
 
 interface PhotoInfo {
   collection: Collection;
@@ -290,6 +290,108 @@ const INFO: Record<string, PhotoInfo> = {
       fi: 'Valkoinen kesämekko vihreällä lehtikuosilla ja solmittavilla olkaimilla',
     },
   },
+
+  // Album: olive gown in the forest
+  'thenu-design-olive-lace-gown-forest-stream': {
+    collection: 'forest',
+    alt: {
+      en: 'Olive satin gown with a lace halter bodice and lace hem, worn with a crown on the rocks of a forest stream',
+      fi: 'Oliivinvihreä satiinipuku pitsisellä niskanauhayläosalla ja pitsihelmalla, kruunun kanssa metsäpuron kivillä',
+    },
+  },
+  'thenu-design-olive-lace-gown-forest-rock': {
+    collection: 'forest',
+    alt: {
+      en: 'Olive satin and lace gown worn with a crown, seated on a mossy rock in a sunlit forest',
+      fi: 'Oliivinvihreä satiini- ja pitsipuku kruunun kanssa, istuva asento sammaleisella kivellä aurinkoisessa metsässä',
+    },
+  },
+  'thenu-design-olive-lace-gown-forest-shade': {
+    collection: 'forest',
+    alt: {
+      en: 'Olive satin gown with a deep lace hem, seated on a rock in forest shade',
+      fi: 'Oliivinvihreä satiinipuku leveällä pitsihelmalla, istuva asento kivellä metsän varjossa',
+    },
+  },
+  'thenu-design-olive-lace-gown-stream-water': {
+    collection: 'forest',
+    alt: {
+      en: 'Olive satin gown beside a stream, water running through an open hand',
+      fi: 'Oliivinvihreä satiinipuku puron äärellä, vesi valuu avoimesta kädestä',
+    },
+  },
+  'thenu-design-olive-lace-gown-wooden-bridge': {
+    collection: 'forest',
+    alt: {
+      en: 'Lace halter bodice of the olive gown, photographed on a wooden bridge in evening light',
+      fi: 'Oliivinvihreän puvun pitsinen niskanauhayläosa puusillalla ilta-auringossa',
+    },
+  },
+  'thenu-design-olive-lace-gown-ferns': {
+    collection: 'forest',
+    alt: {
+      en: 'Lace and satin bodice of the olive gown among green ferns',
+      fi: 'Oliivinvihreän puvun pitsi- ja satiiniyläosa vihreiden saniaisten keskellä',
+    },
+  },
+
+  // Album: red gown with butterfly lace, photographed by granite walls in 2026
+  'thenu-design-red-gown-blue-butterfly-lace-butterfly': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Red gown with a lace-trimmed neckline and blue butterfly lace drape, holding a shimmering fabric butterfly',
+      fi: 'Punainen juhlapuku pitsireunaisella pääntiellä ja sinisellä perhospitsillä, kädessä kimalteleva kangasperhonen',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-stone-arch': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Red gown with long blue butterfly lace sleeves in front of an arched stone doorway',
+      fi: 'Punainen juhlapuku pitkillä sinisillä perhospitsihihoilla kaarevan kivioven edessä',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-profile': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Side view of the red gown with flowing blue butterfly lace sleeves against a granite wall',
+      fi: 'Punainen juhlapuku sivulta, laskeutuvat siniset perhospitsihihat graniittiseinää vasten',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-back-view': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Back view of the red gown with a lace-up bodice, a satin bow and wide blue lace sleeves',
+      fi: 'Punainen juhlapuku takaa: nyöritetty yläosa, satiinirusetti ja leveät siniset pitsihihat',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-frozen-flower': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Blue butterfly lace sleeve with a gathered edge, beside a red flower frozen in ice',
+      fi: 'Sininen perhospitsihiha poimutetulla reunalla ja jäähän jäädytetty punainen kukka',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-granite-steps': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Red gown and blue butterfly lace overlay spread over granite steps',
+      fi: 'Punainen juhlapuku ja sininen perhospitsi levittäytyvät graniittiportaille',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-steps-smiling': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Off-the-shoulder red gown with blue butterfly lace sleeves, seated on stone steps',
+      fi: 'Olkapäät paljastava punainen juhlapuku sinisillä perhospitsihihoilla, istuva asento kiviportailla',
+    },
+  },
+  'thenu-design-red-gown-blue-butterfly-lace-wind': {
+    collection: 'butterfly-lace',
+    alt: {
+      en: 'Red gown with blue butterfly lace drapes, seated on a granite wall in the wind',
+      fi: 'Punainen juhlapuku sinisillä perhospitsidrapeerauksilla, istuva asento graniittimuurilla tuulessa',
+    },
+  },
 };
 
 export interface Photo {
@@ -312,8 +414,24 @@ export function photo(key: string): Photo {
   return found;
 }
 
-/** Photos of a collection, in the order they are listed above. */
+/** Albums with a hand-picked layout: one inner list per row on wide screens. Every photo is
+ *  shown whole. */
+export const ALBUMS: Partial<Record<Collection, string[][]>> = {
+  forest: [
+    ['thenu-design-olive-lace-gown-forest-stream', 'thenu-design-olive-lace-gown-forest-rock'],
+    ['thenu-design-olive-lace-gown-forest-shade', 'thenu-design-olive-lace-gown-stream-water'],
+    ['thenu-design-olive-lace-gown-wooden-bridge', 'thenu-design-olive-lace-gown-ferns'],
+  ],
+  'butterfly-lace': [
+    ['thenu-design-red-gown-blue-butterfly-lace-butterfly', 'thenu-design-red-gown-blue-butterfly-lace-stone-arch', 'thenu-design-red-gown-blue-butterfly-lace-profile', 'thenu-design-red-gown-blue-butterfly-lace-back-view'],
+    ['thenu-design-red-gown-blue-butterfly-lace-frozen-flower', 'thenu-design-red-gown-blue-butterfly-lace-granite-steps', 'thenu-design-red-gown-blue-butterfly-lace-steps-smiling', 'thenu-design-red-gown-blue-butterfly-lace-wind'],
+  ],
+};
+
+/** Photos of an album in layout order, or of a collection in the order listed above. */
 export function collection(name: Collection): Photo[] {
+  const album = ALBUMS[name];
+  if (album) return album.flat().map(photo);
   const order = Object.keys(INFO);
   return all
     .filter((p) => p.collection === name)
@@ -327,13 +445,14 @@ export const WIDTHS = [480, 800, 1200, 1600, 2400];
 const QUALITY = { avif: 60, webp: 78 } as const;
 
 /** One encoded size of a photo. Same arguments → same file, reused across pages. */
-export function variant(p: Photo, width: number, format: 'avif' | 'webp') {
-  return getImage({ src: p.src, width: Math.min(width, p.src.width), format, quality: QUALITY[format] });
+export function variant(p: Photo, width: number, format: 'avif' | 'webp', quality: number = QUALITY[format]) {
+  return getImage({ src: p.src, width: Math.min(width, p.src.width), format, quality });
 }
 
-/** Large WebP used by the portfolio lightbox and the gallery structured data. */
+/** Large WebP used by the portfolio lightbox and the gallery structured data. Only loaded when
+ *  someone enlarges a photo, so it is encoded at a higher quality than the grid. */
 export function large(p: Photo) {
-  return variant(p, 1600, 'webp');
+  return variant(p, p.src.width > p.src.height ? 2400 : 1600, 'webp', 90);
 }
 
 /** Main portrait of Thenu, also used in her Person structured data. */
@@ -364,4 +483,5 @@ export const MAKEUP: Partial<Record<Collection, { name: string }>> = {
 export const CREDITS: Partial<Record<Collection, Photographer>> = {
   'collection-2026': DULKITH,
   'summer-2025': DULKITH,
+  forest: { name: 'Tharinda Hettiarachchi' }, // from the camera files
 };

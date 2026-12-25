@@ -11,7 +11,7 @@
 //     For JPEGs only the EXIF/XMP block (camera data, GPS location) is removed, which is
 //     lossless: the pixels are untouched.
 //   • Oversized, heavy, rotated via EXIF, or a PNG/TIFF that is really a photo?
-//     → re-encoded once at high quality (mozjpeg q85, colour profile kept).
+//     → re-encoded once at high quality (mozjpeg q90, full colour detail, colour profile kept).
 //       If that doesn't save at least 10 %, the original is kept instead.
 //
 // The site build then creates AVIF/WebP copies in several widths from these masters
@@ -25,7 +25,9 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const INPUT = path.join(ROOT, 'images/incoming');
 const OUTPUT = path.join(ROOT, 'src/assets/photos');
 
-const JPEG_QUALITY = 85; // visually lossless for photos with mozjpeg
+// Visitors never download these masters (the build makes AVIF/WebP from them), so they keep
+// full colour detail (4:4:4): saturated reds and blues would otherwise soften twice.
+const JPEG_QUALITY = 90;
 // Bytes per pixel above which a JPEG is considered under-compressed. A well-compressed
 // photo at q80–85 is typically 0.15–0.4 B/px; straight-from-camera files are 0.6–1.5.
 const JPEG_HEAVY_BPP = 0.55;
@@ -113,7 +115,7 @@ async function processFile(file) {
       .rotate() // apply EXIF orientation
       .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true })
       .keepIccProfile();
-    if (outExt === 'jpg') pipeline = pipeline.jpeg({ quality: JPEG_QUALITY, mozjpeg: true });
+    if (outExt === 'jpg') pipeline = pipeline.jpeg({ quality: JPEG_QUALITY, chromaSubsampling: '4:4:4', mozjpeg: true });
     else if (outExt === 'png') pipeline = pipeline.png({ compressionLevel: 9, effort: 10 });
     else if (outExt === 'webp') pipeline = pipeline.webp({ quality: 88, effort: 6 });
     else pipeline = pipeline.avif({ quality: 70 });

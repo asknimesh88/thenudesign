@@ -301,6 +301,15 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 .gallery img { width: 100%; }
 .gallery-item:focus-visible { outline-offset: -6px; outline-color: #fff; }
 
+/* Albums: justified rows. Each photo keeps its own shape, so nothing is cropped. On phones
+   two upright photos share a row and a landscape photo gets its own. */
+.album { --gap: 12px; columns: auto; display: flex; flex-wrap: wrap; gap: var(--gap); }
+.album li { margin: 0; flex: calc(var(--r) * 10) 1 calc(var(--r) * 55%); } /* × 10: a lone upright photo still fills its row */
+@media (min-width: 800px) {
+  .album { --gap: 20px; }
+  .album li { flex: none; width: calc((100% - var(--gaps) * var(--gap)) * var(--share) - 0.1px); }
+}
+
 /* The studio photos share one backdrop, so they sit edge to edge. */
 .studio .gallery { columns: auto; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; }
 .studio .gallery li { margin: 0; }

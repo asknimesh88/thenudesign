@@ -194,6 +194,14 @@ const en = {
         heading: 'The 2026 Collection',
         text: 'Organza, satin and tulle in deep red, teal, plum and cobalt blue. Sculpted bows, draped shoulders and flowing trains, photographed in the studio.',
       },
+      forest: {
+        heading: 'In the Forest',
+        text: 'An olive satin gown with a lace bodice and hem, photographed by a stream in a Finnish forest.',
+      },
+      'butterfly-lace': {
+        heading: 'Butterfly Lace',
+        text: 'A red gown with wide sleeves and drapes in blue butterfly lace, photographed among granite walls and steps in early spring.',
+      },
       'summer-2025': {
         heading: 'Summer collection',
         text: 'Light, colourful dresses and two-piece sets in floral prints, photographed among lupins and old walls on a Finnish summer day.',
@@ -538,6 +546,14 @@ const fi: Content = {
       'collection-2026': {
         heading: 'Mallisto 2026',
         text: 'Organzaa, satiinia ja tylliä syvänpunaisena, petroolina, luumuna ja koboltinsinisenä. Muotoiltuja rusetteja, drapeerattuja olkapäitä ja laskeutuvia laahuksia studiokuvissa.',
+      },
+      forest: {
+        heading: 'Metsässä',
+        text: 'Oliivinvihreä satiinipuku pitsisellä yläosalla ja pitsihelmalla kuvattuna puron äärellä suomalaisessa metsässä.',
+      },
+      'butterfly-lace': {
+        heading: 'Perhospitsiä',
+        text: 'Punainen juhlapuku, jonka leveät hihat ja drapeeraukset ovat sinistä perhospitsiä. Kuvattu graniittiseinien ja kiviportaiden keskellä varhain keväällä.',
       },
       'summer-2025': {
         heading: 'Kesämallisto',

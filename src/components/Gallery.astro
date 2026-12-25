@@ -1,5 +1,6 @@
 ---
-// Masonry photo grid. Clicking a photo opens it large in a lightbox (<dialog>);
+// Masonry photo grid, or, when `rows` is given, justified rows that show every photo whole.
+// Clicking a photo opens it large in a lightbox (<dialog>);
 // without JavaScript the link simply opens the large image.
 import type { Locale } from '../site.config';
 import { large as largeVariant, type Photo as PhotoData } from '../data/photos';
@@ -9,10 +10,20 @@ import Photo from './Photo.astro';
 interface Props {
   photos: PhotoData[];
   locale: Locale;
+  /** Photo keys per row on wide screens (ALBUMS in src/data/photos.ts). */
+  rows?: string[][];
 }
 
-const { photos, locale } = Astro.props;
+const { photos, locale, rows } = Astro.props;
 const ui = UI[locale];
+const ratio = (p: PhotoData) => p.src.width / p.src.height;
+// Widths in proportion to each photo's shape give every photo in a row the same height.
+const rowStyle = (p: PhotoData) => {
+  const row = rows?.find((keys) => keys.includes(p.key));
+  if (!row) return undefined;
+  const total = photos.filter((q) => row.includes(q.key)).reduce((sum, q) => sum + ratio(q), 0);
+  return `--r: ${ratio(p).toFixed(4)}; --share: ${(ratio(p) / total).toFixed(5)}; --gaps: ${row.length - 1}`;
+};
 const items = await Promise.all(
   photos.map(async (p) => ({
     photo: p,
@@ -21,12 +32,12 @@ const items = await Promise.all(
 );
 ---
 
-<ul class="gallery" role="list">
+<ul class:list={['gallery', { album: rows }]} role="list">
   {
     items.map(({ photo, large }) => (
-      <li class:list={{ wide: photo.src.width > photo.src.height }}>
+      <li class:list={{ wide: photo.src.width > photo.src.height }} style={rowStyle(photo)}>
         <a href={large.src} class="gallery-item" data-lightbox data-alt={photo.alt[locale]} aria-label={`${ui.enlarge}: ${photo.alt[locale]}`}>
-          <Photo name={photo.key} locale={locale} width={640} sizes="(min-width: 1000px) 33vw, 50vw" />
+          <Photo name={photo.key} locale={locale} width={rows ? 900 : 640} sizes={rows ? (ratio(photo) > 1 ? '(min-width: 1400px) 900px, (min-width: 800px) 66vw, 100vw' : '(min-width: 1400px) 440px, (min-width: 800px) 33vw, 50vw') : '(min-width: 1000px) 33vw, 50vw'} />
         </a>
       </li>
     ))

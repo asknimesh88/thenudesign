@@ -54,7 +54,8 @@ address, service area), `Person`, `WebSite`, the page type (`AboutPage`, `Contac
 2. Run `npm run images` (or `npm run images -- --dry-run` to only see the report).
 3. The web-ready masters land in `src/assets/photos/`. Commit those.
 4. Add each new photo to `src/data/photos.ts` with alt text in English and Finnish and the
-   collection it belongs to. The build stops with a clear error if a photo has no alt text.
+   collection it belongs to. For an album with a hand-picked layout, also list it in `ALBUMS`
+   in the same file: one inner list per row on wide screens. The build stops with a clear error if a photo has no alt text.
 
 The script only optimizes images that need it:
 
@@ -62,7 +63,7 @@ The script only optimizes images that need it:
   byte-for-byte. For JPEGs, the camera data (including GPS location) is removed without
   touching the pixels. Use `--max-edge=2880` to keep a slightly larger, already-optimized set as is.
 - **Oversized, heavy, EXIF-rotated, or PNG/TIFF photos**: re-encoded once at high quality
-  (mozjpeg q85, colour profile kept). If that saves less than 10 %, the original is kept.
+  (mozjpeg q90 with full colour detail, colour profile kept). If that saves less than 10 %, the original is kept.
 
 At build time, `<Photo>` (`src/components/Photo.astro`) encodes each master as AVIF and WebP
 at a fixed set of widths (480–2400 px) plus one JPEG fallback, lazy-loaded. Sizes are shared
