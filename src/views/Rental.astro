@@ -1,0 +1,142 @@
+---
+import { SITE, type Locale } from '../site.config';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ROUTES } from '../i18n/routes';
+import { PAGES } from '../i18n/pages';
+import { CONTENT } from '../i18n/content';
+import { PORTRAIT } from '../data/photos';
+import { abs, faqSchema } from '../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = PAGES.rental[locale];
+const c = CONTENT[locale];
+const r = c.rental;
+const url = abs(ROUTES.rental[locale]);
+
+// Opens an email with the questions Thenu needs answered already in it.
+const enquiry = `mailto:${SITE.email}?subject=${encodeURIComponent(r.mailSubject)}&body=${encodeURIComponent(r.mailBody.replace(/\n/g, '\r\n'))}`;
+
+// Same order as the dress types in content.ts; colour matched to each photo.
+const looks = [
+  { photo: 'thenu-design-cobalt-blue-strapless-gown-floral-applique', fabric: 'cobalt' },
+  { photo: 'thenu-design-mustard-floral-shirt-dress', fabric: 'mustard' },
+];
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: page.h1,
+    description: page.description,
+    serviceType: 'Dress rental',
+    provider: { '@id': abs('/#business') },
+    // The towns named in the "local" text.
+    areaServed: ['Tampere', 'Nokia', 'Pirkkala', 'Ylöjärvi', 'Kangasala', 'Lempäälä'].map((name) => ({
+      '@type': 'City',
+      name,
+    })),
+    url,
+  },
+  faqSchema(r.faq, url),
+];
+---
+
+<Base locale={locale} route="rental" image="thenu-design-teal-and-red-organza-gowns-duo" schema={schema}>
+  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-teal-gown-red-shoulder-drape" whole fabric="petrol">
+    <div class="actions">
+      <a class="button" href={enquiry}>{r.ask}</a>
+      <a href={SITE.social.instagram} target="_blank" rel="noopener">{c.cta.instagram}</a>
+    </div>
+  </PageHead>
+
+  {
+    r.types.map((type, i) => (
+      <section class:list={['block on-colour', looks[i].fabric, { flip: i % 2 === 1 }]} id={type.id}>
+        <Photo class="block-photo portrait" name={looks[i].photo} locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
+        <div class="block-text">
+          <h2>{type.title}</h2>
+          <p class="lead">{type.short}</p>
+          {type.body.map((p) => <p>{p}</p>)}
+          <ul class="ticks">
+            {type.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <div class="container">
+      <p class="photo-note">{r.photoNote}</p>
+      <h2>{r.occasionsHeading}</h2>
+      <ul class="columns" role="list">
+        {
+          r.occasions.map((o) => (
+            <li>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fabric mint">
+    <div class="container">
+      <h2>{r.processHeading}</h2>
+      <ol class="columns steps" role="list">
+        {
+          r.process.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="actions">
+        <a class="button" href={enquiry}>{r.ask}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block grey">
+    <Photo class="block-photo" name={PORTRAIT} locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
+    <div class="block-text">
+      <h2>{r.local.heading}</h2>
+      <p class="lead">{r.local.text}</p>
+      <h3>{r.alternative.heading}</h3>
+      <p>{r.alternative.text}</p>
+      <div class="actions">
+        <a href={`${ROUTES.services[locale]}#${c.services[0].id}`}>{r.alternative.customLabel}</a>
+        <a href={`${ROUTES.services[locale]}#${c.services[1].id}`}>{r.alternative.alterationsLabel}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-grid">
+      <h2>{r.faqHeading}</h2>
+      <div class="faq">
+        {
+          r.faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand locale={locale} heading={r.cta.heading} text={r.cta.text} emailLabel={r.ask} emailHref={enquiry} />
+</Base>

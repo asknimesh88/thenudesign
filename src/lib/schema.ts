@@ -50,6 +50,7 @@ function business(locale: Locale, image?: string) {
     knowsAbout: [
       'Fashion design',
       'Custom dresses',
+      'Dress rental',
       'Tailoring',
       'Clothing alterations',
       'Upcycling',

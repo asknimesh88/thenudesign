@@ -10,16 +10,18 @@ interface Props {
   intro?: string;
   /** Photo key from src/data/photos.ts. */
   photo: string;
+  /** Show the photo uncropped, head to hem. */
+  whole?: boolean;
   /** Fabric colour class from global.css, matched to the photo. */
   fabric: string;
 }
 
-const { locale, title, intro, photo: name, fabric } = Astro.props;
+const { locale, title, intro, photo: name, whole = false, fabric } = Astro.props;
 ---
 
 <section class:list={['block page-head flip', fabric, { 'on-colour': fabric !== 'grey' }]}>
   <Photo
-    class="block-photo"
+    class={whole ? 'block-photo portrait' : 'block-photo'}
     name={name}
     locale={locale}
     width={960}

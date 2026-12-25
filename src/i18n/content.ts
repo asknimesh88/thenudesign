@@ -211,6 +211,129 @@ const en = {
     tip: 'What you have in mind, any deadline (for example an event date), and photos of the garment or your inspiration.',
     faqHeading: 'Common questions',
   },
+  rental: {
+    ask: 'Ask about a rental dress',
+    mailSubject: 'Dress rental enquiry',
+    mailBody:
+      'Hi Thenu,\n\nI would like to rent a dress.\n\nOccasion:\nDate:\nMy usual size:\nStyle I am looking for, or a dress I saw on the site:\n\nBest regards,\n',
+    types: [
+      {
+        id: 'formal-dresses',
+        title: 'Formal and evening dresses',
+        short: 'For weddings, balls, graduations and evening parties.',
+        body: [
+          'Evening gown rental makes sense when the dress code is strict and you may wear the dress only once. Start with the invitation: it tells you whether you need a floor-length gown or whether a shorter dress is fine.',
+          'Send Thenu the dress code word for word, along with any colours you want to wear or avoid. She has more than 10 years of experience in design and tailoring, and can tell you which of the dresses available for your date would suit the event.',
+        ],
+        points: [
+          'Weddings and family celebrations',
+          'Student balls and vanhojen tanssit dances',
+          'Graduations and doctoral celebrations',
+          'Evening receptions and Christmas parties',
+        ],
+      },
+      {
+        id: 'professional-dresses',
+        title: 'Professional dresses',
+        short: 'For conferences, speeches, interviews and days when you represent your employer.',
+        body: [
+          'Some working days call for more than your usual office clothes. A professional dress rental can cover a conference, a client dinner or an award ceremony without a new purchase for one date.',
+          'Tell Thenu what you will be doing in the dress. Standing on a stage, sitting on a panel and moving around a trade fair all day ask for different lengths and cuts. If your employer has brand colours or a dress code, mention those too.',
+        ],
+        points: [
+          'Conferences, seminars and trade fairs',
+          'Speeches, panels and award ceremonies',
+          'Job interviews',
+          'Client events where you represent your employer',
+        ],
+      },
+    ],
+    photoNote:
+      'The photos show Thenu’s own designs, so please ask her which dresses are currently available to rent.',
+    occasionsHeading: 'What are you dressing for?',
+    occasions: [
+      {
+        title: 'A wedding, as a guest',
+        text: 'Leave white to the bride and check the invitation for a dress code. If you need a dress for a wedding guest at a summer venue, remember that lawns and gravel are easier in a hem that clears the ground.',
+      },
+      {
+        title: 'Vanhojen tanssit',
+        text: 'The upper secondary school dances are held in February, and most dancers choose a floor-length gown. Schools across the region dance at the same time, so start asking in the autumn.',
+      },
+      {
+        title: 'University annual balls',
+        text: 'At a white-tie annual ball (vuosijuhlat) the usual choice is a floor-length evening gown. If the invitation says dark suit, a shorter cocktail dress is fine.',
+      },
+      {
+        title: 'Graduations and doctoral celebrations',
+        text: 'A knee-length or midi dress works for most graduation parties. For a doctoral dinner (karonkka), ask the host about the dress code, because it can range from dark suit to white tie.',
+      },
+      {
+        title: 'Independence Day and Christmas parties',
+        text: 'Independence Day receptions on 6 December tend to be formal, while a company Christmas party may only ask for something festive. Both fall in a busy season, so send your date early.',
+      },
+      {
+        title: 'Work events',
+        text: 'For a seminar or a client meeting, a knee-length or midi dress in a calm colour is a safe choice. If the day continues into dinner, tell Thenu so that the dress suits both.',
+      },
+    ],
+    processHeading: 'How renting works',
+    process: [
+      {
+        title: 'Send your date and occasion',
+        text: 'Email Thenu or message her on Instagram. Include your usual size and the kind of dress you have in mind.',
+      },
+      {
+        title: 'Get options, price and terms',
+        text: 'Thenu replies with the dresses available for your date and confirms the price, rental period, sizes and terms. Nothing is booked at this point.',
+      },
+      {
+        title: 'Agree the details and collection',
+        text: 'When you have found the right dress, confirm the booking with Thenu and agree how you will collect and return it.',
+      },
+    ],
+    local: {
+      heading: 'Formal dress rental in Tampere and Pirkanmaa',
+      text: 'Thenu works in Tampere under the name Tikki ja Tyyli, Finnish for “stitch and style”. If you live in Nokia, Pirkkala, Ylöjärvi, Kangasala or Lempäälä, you are just as welcome to ask about a dress. You deal directly with Thenu from your first message.',
+    },
+    alternative: {
+      heading: 'If no rental dress is right',
+      text: 'Thenu can design and sew a dress to your measurements, or alter a dress you already own so that it fits you for the event. Both take time, so mention your date in the first message.',
+      customLabel: 'About custom dresses',
+      alterationsLabel: 'About alterations',
+    },
+    faqHeading: 'Questions about renting a dress',
+    faq: [
+      {
+        q: 'What kinds of dresses can I rent?',
+        a: 'Formal dresses for occasions such as weddings, balls and evening parties, and professional dresses for work events. Ask Thenu which dresses are available for your date.',
+      },
+      {
+        q: 'How much does it cost to rent a dress?',
+        a: 'Thenu gives you the price for the dress you are interested in when she replies, together with the rental period and terms. You will know all of these before you book anything.',
+      },
+      {
+        q: 'What sizes are available?',
+        a: 'Send your usual size, and your bust, waist and hip measurements if you know them. Thenu will tell you which dresses could fit you before anything is booked.',
+      },
+      {
+        q: 'How early should I ask?',
+        a: 'As soon as you know the date. Be especially early for the February dances, the spring graduation season and December parties, when many people need a dress in the same weeks. If your event is close, send a message anyway and put the date first.',
+      },
+      {
+        q: 'Can I rent a dress if I live outside Tampere?',
+        a: 'You are welcome to ask wherever you live. Thenu works in Tampere, so tell her where you are and agree on collection and return before you book.',
+      },
+      {
+        q: 'What should I include in my message?',
+        a: 'The occasion, the date, the dress code and your usual size, plus the style or colours you like. If a dress on this site caught your eye, say which one and Thenu will tell you whether it can be rented. Add any questions about trying a dress on as well.',
+      },
+    ],
+    cta: {
+      heading: 'Do you have a date in mind?',
+      text: 'Tell Thenu the occasion, the date and your usual size. She will reply with what is available, the price and the terms.',
+    },
+  },
   faq: [
     {
       q: 'What inspires Thenu’s designs?',
@@ -432,6 +555,129 @@ const fi: Content = {
     tipHeading: 'Viestiin kannattaa liittää',
     tip: 'Mitä sinulla on mielessä, mahdollinen aikataulu (esimerkiksi juhlan päivämäärä) sekä kuvia vaatteesta tai inspiraatiosta.',
     faqHeading: 'Usein kysyttyä',
+  },
+  rental: {
+    ask: 'Kysy vuokramekoista',
+    mailSubject: 'Kysely mekon vuokrauksesta',
+    mailBody:
+      'Hei Thenu,\n\nhaluaisin vuokrata mekon.\n\nTilaisuus:\nPäivämäärä:\nTavallinen kokoni:\nMillaista mekkoa etsin tai mikä sivuston mekoista kiinnostaa:\n\nTerveisin\n',
+    types: [
+      {
+        id: 'juhlamekot',
+        title: 'Juhlamekot ja naisten iltapuvut',
+        short: 'Häihin, vuosijuhliin, valmistujaisiin ja iltajuhliin.',
+        body: [
+          'Iltapuvun vuokraus on kätevä ratkaisu, kun pukukoodi on tarkka ja mekolle on käyttöä ehkä vain kerran. Katso ensin kutsusta, edellyttääkö tilaisuus pitkää iltapukua vai käykö lyhyempi juhlamekko.',
+          'Lähetä Thenulle pukukoodi sellaisena kuin se kutsussa lukee ja kerro, mitä värejä haluat käyttää tai välttää. Hänellä on yli 10 vuoden kokemus vaatteiden suunnittelusta ja ompelusta, ja hän osaa kertoa, mikä vapaista mekoista sopii juhlaasi.',
+        ],
+        points: [
+          'Häät ja perhejuhlat',
+          'Vanhojen tanssit ja opiskelijoiden vuosijuhlat',
+          'Valmistujaiset ja karonkat',
+          'Iltajuhlat ja pikkujoulut',
+        ],
+      },
+      {
+        id: 'edustavat-mekot',
+        title: 'Edustavat mekot työtilaisuuksiin',
+        short: 'Konferenssiin, puhujalavalle, työhaastatteluun ja työnantajan edustamiseen.',
+        body: [
+          'Joskus työpäivä vaatii tavallista huolitellumman asun. Edustusasun voi vuokrata esimerkiksi konferenssiin, asiakasillalliselle tai palkintogaalaan, jolloin yhtä päivää varten ei tarvitse ostaa uutta mekkoa.',
+          'Kerro Thenulle, mitä päivän aikana teet. Puhujalavalla, paneelikeskustelussa ja messuosastolla mekolta kaivataan eri pituutta ja leikkausta. Mainitse myös, jos työnantajallasi on omat tunnusvärit tai pukeutumisohje.',
+        ],
+        points: [
+          'Konferenssit, seminaarit ja messut',
+          'Puheet, paneelit ja palkintogaalat',
+          'Työhaastattelut',
+          'Asiakastilaisuudet, joissa edustat työnantajaasi',
+        ],
+      },
+    ],
+    photoNote:
+      'Kuvissa on Thenun omia malleja, joten kysy häneltä, mitkä mekot ovat tällä hetkellä vuokrattavissa.',
+    occasionsHeading: 'Mihin juhlaan etsit mekkoa?',
+    occasions: [
+      {
+        title: 'Häät',
+        text: 'Kun valitset mekkoa häihin vieraaksi, jätä valkoinen morsiamelle ja tarkista pukukoodi kutsusta. Kesähäissä nurmikolla ja soralla on helpompi liikkua, kun helma ei laahaa maata.',
+      },
+      {
+        title: 'Vanhojen tanssit',
+        text: 'Vanhojen tanssit ovat helmikuussa, ja useimmat valitsevat pitkän, lattiaan ulottuvan mekon. Lukiot tanssivat samoihin aikoihin, joten vanhojentanssimekkoa kannattaa kysellä jo syksyllä.',
+      },
+      {
+        title: 'Vuosijuhlat',
+        text: 'Jos vuosijuhlien pukukoodi on frakki, naisten tavallisin valinta on pitkä iltapuku. Tumman puvun juhliin käy myös lyhyempi cocktailmekko.',
+      },
+      {
+        title: 'Valmistujaiset ja karonkka',
+        text: 'Useimpiin valmistujaisiin sopii polvipituinen tai puolipitkä mekko. Karonkan pukukoodi kannattaa varmistaa väittelijältä, sillä se voi olla mitä tahansa tummasta puvusta frakkiin.',
+      },
+      {
+        title: 'Itsenäisyyspäivä ja pikkujoulut',
+        text: 'Itsenäisyyspäivän vastaanotoilla pukeudutaan yleensä juhlavasti, kun taas työpaikan pikkujouluihin voi riittää pieni juhlan tuntu. Loppuvuosi on kiireistä juhla-aikaa, joten kerro päivämäärä ajoissa.',
+      },
+      {
+        title: 'Työtilaisuudet',
+        text: 'Seminaariin tai asiakastapaamiseen rauhallisen värinen, polvipituinen tai puolipitkä mekko on varma valinta. Jos päivä jatkuu illalliselle, kerro siitäkin, jotta mekko sopii molempiin.',
+      },
+    ],
+    processHeading: 'Näin vuokraat mekon',
+    process: [
+      {
+        title: 'Kerro päivämäärä ja tilaisuus',
+        text: 'Lähetä Thenulle sähköpostia tai viesti Instagramissa. Kerro samalla tavallinen kokosi ja millaista mekkoa etsit.',
+      },
+      {
+        title: 'Saat vaihtoehdot, hinnan ja ehdot',
+        text: 'Thenu kertoo, mitkä mekot ovat vapaina sinun päivänäsi, ja vahvistaa hinnan, vuokra-ajan, koot ja ehdot. Tässä vaiheessa et ole vielä varannut mitään.',
+      },
+      {
+        title: 'Sovitte yksityiskohdista ja noudosta',
+        text: 'Kun sopiva mekko on löytynyt, vahvista varaus Thenulle ja sopikaa, miten mekko noudetaan ja palautetaan.',
+      },
+    ],
+    local: {
+      heading: 'Juhlamekot vuokralle Tampereella ja Pirkanmaalla',
+      text: 'Thenu työskentelee Tampereella nimellä Tikki ja Tyyli. Viestisi voi yhtä hyvin tulla Nokialta, Pirkkalasta, Ylöjärveltä, Kangasalta tai Lempäälästä. Asioit ensimmäisestä viestistä lähtien suoraan Thenun kanssa.',
+    },
+    alternative: {
+      heading: 'Eikö sopivaa vuokramekkoa löydy?',
+      text: 'Thenu voi suunnitella ja ommella sinulle mekon mittojesi mukaan tai muokata mekkoa, jonka jo omistat, niin että se istuu juhlapäivänä. Molemmat vievät aikaa, joten kerro päivämäärä heti ensimmäisessä viestissä.',
+      customLabel: 'Lisää mittatilausmekoista',
+      alterationsLabel: 'Lisää muutostöistä',
+    },
+    faqHeading: 'Kysyttyä mekon vuokrauksesta',
+    faq: [
+      {
+        q: 'Millaisia mekkoja voin vuokrata?',
+        a: 'Voit vuokrata juhlamekon tai iltapuvun esimerkiksi häihin, vuosijuhliin tai iltajuhlaan ja edustavan mekon työtilaisuuteen. Kysy Thenulta, mitkä mekot ovat vapaina sinun päivänäsi.',
+      },
+      {
+        q: 'Paljonko mekon vuokraus maksaa?',
+        a: 'Thenu kertoo sinua kiinnostavan mekon hinnan vastauksessaan, samoin vuokra-ajan ja ehdot. Tiedät ne kaikki ennen kuin varaat mitään.',
+      },
+      {
+        q: 'Mitä kokoja on tarjolla?',
+        a: 'Kerro viestissä tavallinen kokosi sekä rinnan, vyötärön ja lantion ympärysmitat, jos tiedät ne. Thenu kertoo ennen varausta, mitkä mekot voisivat sopia sinulle.',
+      },
+      {
+        q: 'Kuinka ajoissa mekkoa kannattaa kysyä?',
+        a: 'Heti kun tiedät päivämäärän. Ole ajoissa etenkin ennen vanhojen tansseja, kevään valmistujaisia ja joulukuun juhlia, jolloin moni tarvitsee mekon samoilla viikoilla. Jos juhla on jo lähellä, laita silti viestiä ja mainitse päivämäärä heti alussa.',
+      },
+      {
+        q: 'Voinko vuokrata mekon, jos asun muualla kuin Tampereella?',
+        a: 'Voit kysyä mekkoa, asuitpa missä tahansa. Thenu työskentelee Tampereella, joten kerro, missä asut, ja sopikaa noudosta ja palautuksesta ennen varausta.',
+      },
+      {
+        q: 'Mitä viestissä kannattaa kertoa?',
+        a: 'Kerro tilaisuus, päivämäärä, pukukoodi ja tavallinen kokosi sekä se, millaisista malleista ja väreistä pidät. Jos ihastuit johonkin sivuston mekkoon, kerro mihin, niin saat tietää, voiko sen vuokrata. Kysy samalla myös sovittamisesta, jos se mietityttää.',
+      },
+    ],
+    cta: {
+      heading: 'Onko juhlapäivä jo tiedossa?',
+      text: 'Kerro Thenulle tilaisuus, päivämäärä ja tavallinen kokosi. Saat vastauksena tiedon vapaista mekoista, hinnasta ja ehdoista.',
+    },
   },
   faq: [
     {

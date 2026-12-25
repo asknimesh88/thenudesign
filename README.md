@@ -20,6 +20,7 @@ Node 22.12 or newer is required.
 | `/en/`           | `/fi/`               |
 | `/en/about/`     | `/fi/tietoa/`        |
 | `/en/services/`  | `/fi/palvelut/`      |
+| `/en/dress-rental-tampere/` | `/fi/juhlamekon-vuokraus-tampere/` |
 | `/en/portfolio/` | `/fi/portfolio/`     |
 | `/en/contact/`   | `/fi/yhteystiedot/`  |
 

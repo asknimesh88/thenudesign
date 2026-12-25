@@ -4,17 +4,23 @@ import { CONTENT } from '../i18n/content';
 
 interface Props {
   locale: Locale;
+  /** Page-specific wording; defaults to the general call to action. */
+  heading?: string;
+  text?: string;
+  emailLabel?: string;
+  emailHref?: string;
 }
 
 const cta = CONTENT[Astro.props.locale].cta;
+const { heading = cta.heading, text = cta.text, emailLabel = cta.email, emailHref = `mailto:${SITE.email}` } = Astro.props;
 ---
 
 <section class="cta">
   <div class="container">
-    <h2>{cta.heading}</h2>
-    <p class="lead">{cta.text}</p>
+    <h2>{heading}</h2>
+    <p class="lead">{text}</p>
     <div class="actions">
-      <a class="button" href={`mailto:${SITE.email}`}>{cta.email}</a>
+      <a class="button" href={emailHref}>{emailLabel}</a>
       <a href={SITE.social.instagram} target="_blank" rel="noopener">{cta.instagram}</a>
     </div>
   </div>

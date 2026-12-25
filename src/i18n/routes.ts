@@ -7,13 +7,14 @@ export const ROUTES = {
   home: { en: '/en/', fi: '/fi/' },
   about: { en: '/en/about/', fi: '/fi/tietoa/' },
   services: { en: '/en/services/', fi: '/fi/palvelut/' },
+  rental: { en: '/en/dress-rental-tampere/', fi: '/fi/juhlamekon-vuokraus-tampere/' },
   portfolio: { en: '/en/portfolio/', fi: '/fi/portfolio/' },
   contact: { en: '/en/contact/', fi: '/fi/yhteystiedot/' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;
 
-export const NAV: RouteKey[] = ['home', 'about', 'services', 'portfolio', 'contact'];
+export const NAV: RouteKey[] = ['home', 'about', 'services', 'rental', 'portfolio', 'contact'];
 
 export function path(route: RouteKey, locale: Locale): string {
   return ROUTES[route][locale];

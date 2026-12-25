@@ -72,6 +72,26 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
         'Sinulle suunnitellusta uudesta mekosta pieneen muutostyöhön, jonka ansiosta lempivaate istuu taas – jokainen palvelu on henkilökohtainen, huolella tehty ja kestävä.',
     },
   },
+  rental: {
+    en: {
+      title: 'Dress Rental Tampere | Formal & Professional Dresses | Thenu',
+      description:
+        'Rent a dress in Tampere for a wedding, annual ball or work event. Send Thenu your date and usual size, and she will reply with options, price and terms.',
+      eyebrow: 'Dress rental · Tampere',
+      h1: 'Dress rental in Tampere for formal and work events',
+      intro:
+        'Rent a formal or professional dress from Thenu, a fashion designer and dressmaker in Tampere. Tell her the occasion, the date and your usual size, and she will reply with what is available.',
+    },
+    fi: {
+      title: 'Juhlamekon vuokraus Tampere | Naisten juhlamekot | Thenu',
+      description:
+        'Vuokraa juhlamekko tai edustava mekko Tampereelta häihin, vuosijuhliin tai työtilaisuuteen. Kerro päivä ja kokosi, niin Thenu kertoo vaihtoehdot ja hinnan.',
+      eyebrow: 'Mekkovuokraus · Tampere',
+      h1: 'Juhlamekon vuokraus Tampereella',
+      intro:
+        'Thenulta, tamperelaiselta muotisuunnittelijalta ja ompelijalta, voit vuokrata naisten juhlamekkoja ja edustavia mekkoja työtilaisuuksiin. Kerro tilaisuus, päivämäärä ja tavallinen kokosi, niin saat tiedon vapaista mekoista.',
+    },
+  },
   portfolio: {
     en: {
       title: 'Portfolio – Gowns & Summer Dresses | Thenu, Tampere',
