@@ -19,7 +19,8 @@ interface Props {
   route?: RouteKey;
   title?: string;
   description?: string;
-  /** Photo key (src/data/photos.ts) used for the 1200×630 social share image. */
+  /** Photo key (src/data/photos.ts) used for the 1200×630 social share image.
+   *  It gets cropped, so never use a photo of Thenu here. */
   image?: string;
   imageAlt?: string;
   noindex?: boolean;

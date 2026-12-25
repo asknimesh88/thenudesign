@@ -3,7 +3,6 @@
 // Anything in the default slot (e.g. jump links) goes under the intro.
 import type { Locale } from '../site.config';
 import Photo from './Photo.astro';
-import { photo } from '../data/photos';
 
 interface Props {
   locale: Locale;
@@ -20,7 +19,7 @@ const { locale, title, intro, photo: name, fabric } = Astro.props;
 
 <section class:list={['block page-head flip', fabric, { 'on-colour': fabric !== 'grey' }]}>
   <Photo
-    class={photo(name).collection === 'portrait' ? 'block-photo pos-top' : 'block-photo'}
+    class="block-photo"
     name={name}
     locale={locale}
     width={960}

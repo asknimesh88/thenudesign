@@ -2,6 +2,7 @@
 // Use this for every photo on the site. At build time each photo is encoded as
 // AVIF and WebP at a fixed set of widths (shared across pages, so each size is
 // only made once), plus a single JPEG fallback for very old browsers.
+// Photos of Thenu get the `portrait` class, which shows them whole: she is never cropped.
 // `alt` comes from src/data/photos.ts in the page's language.
 import { getImage } from 'astro:assets';
 import type { Locale } from '../site.config';
@@ -30,7 +31,7 @@ const fallbackWidth = widths.find((w) => w >= 800) ?? widths.at(-1)!;
 const fallback = await getImage({ src: p.src, width: fallbackWidth, format: 'jpg', quality: 80 });
 ---
 
-<picture class={className}>
+<picture class:list={[className, { portrait: p.collection === 'portrait' }]}>
   <source type="image/avif" srcset={await srcset('avif')} sizes={sizes} />
   <source type="image/webp" srcset={await srcset('webp')} sizes={sizes} />
   <img

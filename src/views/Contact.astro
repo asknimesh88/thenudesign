@@ -17,9 +17,9 @@ const c = CONTENT[locale];
 const schema = [faqSchema(c.faq, abs(ROUTES.contact[locale]))];
 ---
 
-<Base locale={locale} route="contact" image="thenu-fashion-designer-tampere-portrait" schema={schema}>
+<Base locale={locale} route="contact" schema={schema}>
   <section class="block flip grey">
-    <Photo class="block-photo pos-top" name="thenu-fashion-designer-seated-portrait" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" priority />
+    <Photo class="block-photo" name="thenu-fashion-designer-tampere-portrait" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" priority />
     <div class="block-text">
       <h1>{page.h1}</h1>
       <p class="lead">{page.intro}</p>
