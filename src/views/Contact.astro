@@ -18,54 +18,47 @@ const schema = [faqSchema(c.faq, abs(ROUTES.contact[locale]))];
 ---
 
 <Base locale={locale} route="contact" image="thenu-fashion-designer-tampere-portrait" schema={schema}>
-  <section class="section section-flush">
-    <div class="container split contact">
-      <div class="split-text">
-        <p class="eyebrow">{page.eyebrow}</p>
-        <h1>{page.h1}</h1>
-        <p class="lead">{page.intro}</p>
+  <section class="block flip grey">
+    <Photo class="block-photo pos-top" name="thenu-fashion-designer-seated-portrait" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" priority />
+    <div class="block-text">
+      <h1>{page.h1}</h1>
+      <p class="lead">{page.intro}</p>
 
-        <dl class="contact-list">
-          <div>
-            <dt>{c.contact.email}</dt>
-            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-          </div>
-          {
-            SITE.phone && (
-              <div>
-                <dt>{c.contact.phone}</dt>
-                <dd><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></dd>
-              </div>
-            )
-          }
-          <div>
-            <dt>Instagram</dt>
-            <dd><a href={SITE.social.instagram} target="_blank" rel="me noopener">{SITE.instagramHandle}</a></dd>
-          </div>
-          <div>
-            <dt>Facebook</dt>
-            <dd><a href={SITE.social.facebook} target="_blank" rel="me noopener">{SITE.brand}</a></dd>
-          </div>
-          <div>
-            <dt>{c.contact.location}</dt>
-            <dd>{c.contact.locationValue}</dd>
-          </div>
-        </dl>
-
-        <div class="note">
-          <h2 class="h4">{c.contact.tipHeading}</h2>
-          <p>{c.contact.tip}</p>
+      <dl class="contact-list">
+        <div>
+          <dt>{c.contact.email}</dt>
+          <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
         </div>
-      </div>
-      <div class="split-media">
-        <Photo name="thenu-fashion-designer-tampere-portrait" class="pos-top" locale={locale} width={640} sizes="(min-width: 900px) 40vw, 92vw" priority />
-      </div>
+        {
+          SITE.phone && (
+            <div>
+              <dt>{c.contact.phone}</dt>
+              <dd><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Instagram</dt>
+          <dd><a href={SITE.social.instagram} target="_blank" rel="me noopener">{SITE.instagramHandle}</a></dd>
+        </div>
+        <div>
+          <dt>Facebook</dt>
+          <dd><a href={SITE.social.facebook} target="_blank" rel="me noopener">{SITE.brand}</a></dd>
+        </div>
+        <div>
+          <dt>{c.contact.location}</dt>
+          <dd>{c.contact.locationValue}</dd>
+        </div>
+      </dl>
+
+      <h2 class="tip">{c.contact.tipHeading}</h2>
+      <p>{c.contact.tip}</p>
     </div>
   </section>
 
-  <section class="section section-tint">
-    <div class="container narrow">
-      <h2 class="center">{c.contact.faqHeading}</h2>
+  <section class="section">
+    <div class="container faq-grid">
+      <h2>{c.contact.faqHeading}</h2>
       <div class="faq">
         {
           c.faq.map((f) => (

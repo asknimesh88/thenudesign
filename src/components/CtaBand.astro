@@ -9,13 +9,13 @@ interface Props {
 const cta = CONTENT[Astro.props.locale].cta;
 ---
 
-<section class="cta-band">
-  <div class="container narrow center">
+<section class="cta">
+  <div class="container">
     <h2>{cta.heading}</h2>
     <p class="lead">{cta.text}</p>
-    <div class="actions center">
+    <div class="actions">
       <a class="button" href={`mailto:${SITE.email}`}>{cta.email}</a>
-      <a class="button button-ghost" href={SITE.social.instagram} target="_blank" rel="noopener">{cta.instagram}</a>
+      <a href={SITE.social.instagram} target="_blank" rel="noopener">{cta.instagram}</a>
     </div>
   </div>
 </section>

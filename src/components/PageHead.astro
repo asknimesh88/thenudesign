@@ -1,6 +1,5 @@
 ---
-// Page header for inner pages: eyebrow, H1 and intro on the left, one or two
-// photos on the right (stacked below the text on small screens).
+// Page header for inner pages: H1 and intro on a fabric colour, photo beside it.
 // Anything in the default slot (e.g. jump links) goes under the intro.
 import type { Locale } from '../site.config';
 import Photo from './Photo.astro';
@@ -8,35 +7,29 @@ import { photo } from '../data/photos';
 
 interface Props {
   locale: Locale;
-  eyebrow: string;
   title: string;
   intro?: string;
-  /** One or two photo keys from src/data/photos.ts. The first loads with high priority. */
-  photos: string[];
+  /** Photo key from src/data/photos.ts. */
+  photo: string;
+  /** Fabric colour class from global.css, matched to the photo. */
+  fabric: string;
 }
 
-const { locale, eyebrow, title, intro, photos } = Astro.props;
+const { locale, title, intro, photo: name, fabric } = Astro.props;
 ---
 
-<section class="page-head container">
-  <div class="page-head-text">
-    <p class="eyebrow">{eyebrow}</p>
+<section class:list={['block page-head flip', fabric, { 'on-colour': fabric !== 'grey' }]}>
+  <Photo
+    class={photo(name).collection === 'portrait' ? 'block-photo pos-top' : 'block-photo'}
+    name={name}
+    locale={locale}
+    width={960}
+    sizes="(min-width: 900px) 50vw, 100vw"
+    priority
+  />
+  <div class="block-text">
     <h1>{title}</h1>
     {intro && <p class="lead">{intro}</p>}
     <slot />
-  </div>
-  <div class:list={['page-head-media', { single: photos.length === 1 }]}>
-    {
-      photos.map((name, i) => (
-        <Photo
-          name={name}
-          locale={locale}
-          width={photos.length === 1 ? 600 : 340}
-          sizes={photos.length === 1 ? '(min-width: 900px) 42vw, 92vw' : '(min-width: 900px) 22vw, 45vw'}
-          priority={i === 0}
-          class={photo(name).collection === 'portrait' ? 'pos-top' : undefined}
-        />
-      ))
-    }
   </div>
 </section>

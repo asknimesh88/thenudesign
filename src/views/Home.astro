@@ -7,7 +7,7 @@ import { ROUTES } from '../i18n/routes';
 import { PAGES } from '../i18n/pages';
 import { CONTENT } from '../i18n/content';
 import { UI } from '../i18n/ui';
-import { CREDITS, MAKEUP } from '../data/photos';
+import { photo, CREDITS, MAKEUP } from '../data/photos';
 
 interface Props {
   locale: Locale;
@@ -20,159 +20,123 @@ const col = c.collection;
 const ui = UI[locale];
 const credit = CREDITS['collection-2026'];
 const makeup = MAKEUP['collection-2026'];
+// The rail: each look with its fabric colour and where the garment sits in the photo.
+const rail = [
+  { name: 'thenu-design-cobalt-blue-strapless-gown-floral-applique', fabric: 'var(--cobalt)', x: '42%' },
+  { name: 'thenu-design-red-organza-gown-puff-sleeves-portrait', fabric: 'var(--red)', x: '69%' },
+  { name: 'thenu-design-teal-halter-gown-back-bow', fabric: 'var(--petrol)', x: '56%' },
+  { name: 'thenu-design-mustard-floral-dress-in-motion', fabric: 'var(--mustard)', x: '45%' },
+  { name: 'thenu-design-pink-bronze-draped-gown-tulle-collar', fabric: 'var(--raspberry)', x: '42%' },
+];
+// Same order as the services in content.ts; matched to each service photo.
+const patches = ['mint', 'lilac', 'sand', 'leaf'];
 const collectionUrl = `${ROUTES.portfolio[locale]}#collection-2026`;
 ---
 
 <Base locale={locale} route="home">
-  <!-- 2026 collection showcase -->
-  <section class="showcase">
-    <div class="container showcase-grid">
-      <div class="showcase-text">
-        <p class="eyebrow">{page.eyebrow}</p>
-        <h1>
-          {page.h1}
-          <span class="h1-by">{ui.byThenu}</span>
-        </h1>
-        <p class="lead">{page.intro}</p>
-        <div class="actions">
-          <a class="button button-light" href={collectionUrl}>{col.viewCollection}</a>
-          <a class="link-arrow" href={ROUTES.contact[locale]}>{col.bookConsultation}</a>
-        </div>
-        {
-          credit && (
-            <p class="showcase-credit">
-              {ui.photography}: <a href={credit.instagram} target="_blank" rel="noopener">{credit.name}</a>
-              {makeup && <> · {ui.makeup}: {makeup.name}</>}
-            </p>
-          )
-        }
+  <section class="rail-hero on-colour" style={`--fabric: ${rail[0].fabric}`}>
+    <div class="rail-text">
+      <h1>{page.h1}</h1>
+      <p class="lead">{col.text}</p>
+      <div class="actions">
+        <a class="button" href={collectionUrl}>{col.viewCollection}</a>
+        <a href={ROUTES.contact[locale]}>{col.bookConsultation}</a>
       </div>
-      <div class="showcase-media">
-        <Photo
-          class="showcase-main"
-          name="thenu-design-red-organza-gown-puff-sleeves-portrait"
-          locale={locale}
-          width={620}
-          sizes="(min-width: 900px) 34vw, 62vw"
-          priority
-        />
-        <Photo
-          class="showcase-side"
-          name="thenu-design-teal-halter-gown-front-slit"
-          locale={locale}
-          width={300}
-          sizes="(min-width: 900px) 17vw, 30vw"
-          priority
-        />
-        <Photo
-          class="showcase-side"
-          name="thenu-design-cobalt-blue-strapless-gown-floral-applique"
-          locale={locale}
-          width={300}
-          sizes="(min-width: 900px) 17vw, 30vw"
-        />
+      {
+        credit && (
+          <p class="rail-credit">
+            {ui.photography}: <a href={credit.instagram} target="_blank" rel="noopener">{credit.name}</a>
+            {makeup && <><br />{ui.makeup}: {makeup.name}</>}
+          </p>
+        )
+      }
+    </div>
+    <fieldset class="rail">
+      <legend class="visually-hidden">{col.heading}</legend>
+      {
+        rail.map((look, i) => (
+          <label class="look" style={`--x: ${look.x}`}>
+            <input type="radio" name="look" value={look.fabric} checked={i === 0} aria-label={photo(look.name).alt[locale]} />
+            <Photo name={look.name} locale={locale} width={660} sizes="(min-width: 900px) 45vw, 100vw" priority={i === 0} />
+          </label>
+        ))
+      }
+    </fieldset>
+  </section>
+
+  <section class="container intro">
+    <p>{page.intro}</p>
+  </section>
+
+  <div class="studio on-colour">
+    <section aria-labelledby="lineup-heading">
+      <div class="container lineup-head">
+        <h2 id="lineup-heading">{col.lookbookHeading}</h2>
+        <div class="lineup-controls">
+          <button type="button" class="lineup-prev" aria-label={ui.previous}>←</button>
+          <button type="button" class="lineup-next" aria-label={ui.next}>→</button>
+          <a href={collectionUrl}>{col.allPhotos}</a>
+        </div>
+      </div>
+      <ul class="lineup" role="list" tabindex="0" aria-labelledby="lineup-heading">
+        {
+          col.looks.map((name) => (
+            <li>
+              <Photo name={name} locale={locale} width={460} sizes="(min-width: 700px) 27vw, 74vw" />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="story">
+      <Photo class="story-img" name="thenu-design-2026-collection-group-back-view" locale={locale} width={1920} sizes="100vw" />
+      <div class="container story-text">
+        <h2>{col.storyHeading}</h2>
+        <div>{col.story.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="block flip petrol on-colour">
+    <Photo class="block-photo pos-top" name="thenu-design-teal-and-red-organza-gowns-duo" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
+    <div class="block-text">
+      <h2>{col.madeToMeasureHeading}</h2>
+      <p class="lead">{col.madeToMeasure}</p>
+      <div class="actions">
+        <a class="button" href={ROUTES.contact[locale]}>{ui.getInTouch}</a>
+        <a href={`${ROUTES.services[locale]}#${c.services[0].id}`}>{col.customDresses}</a>
       </div>
     </div>
   </section>
 
-  <!-- Lookbook -->
-  <section class="lookbook" aria-labelledby="lookbook-heading">
-    <div class="container lookbook-head">
-      <h2 id="lookbook-heading">{col.lookbookHeading}</h2>
-      <div class="lookbook-controls">
-        <button type="button" class="lookbook-prev" aria-label={ui.previous}>←</button>
-        <button type="button" class="lookbook-next" aria-label={ui.next}>→</button>
-        <a class="link-arrow" href={collectionUrl}>{col.allPhotos}</a>
-      </div>
-    </div>
-    <ol class="lookbook-track" role="list">
+  <section>
+    <header class="container section-head">
+      <h2>{c.servicesHeading}</h2>
+      <p class="lead">{c.servicesLead}</p>
+    </header>
+    <ul class="patchwork" role="list">
       {
-        col.looks.map((name) => (
-          <li>
-            <a href={collectionUrl}>
-              <Photo name={name} locale={locale} width={440} sizes="(min-width: 900px) 26vw, 72vw" />
+        c.services.map((s, i) => (
+          <li class={`patch ${patches[i]}`}>
+            <a href={`${ROUTES.services[locale]}#${s.id}`}>
+              <Photo name={s.photo} locale={locale} width={480} sizes="(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw" />
+              <div class="patch-text">
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+                <span class="patch-more">{ui.learnMore}</span>
+              </div>
             </a>
           </li>
         ))
       }
-    </ol>
-  </section>
-
-  <!-- Collection story -->
-  <section class="story-banner">
-    <Photo
-      class="story-img"
-      name="thenu-design-2026-collection-group-back-view"
-      locale={locale}
-      width={1920}
-      sizes="100vw"
-    />
-    <div class="story-card">
-      <p class="eyebrow">{col.heading}</p>
-      <h2>{col.storyHeading}</h2>
-      {col.story.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
-
-  <!-- Made to measure -->
-  <section class="section section-dark">
-    <div class="container split">
-      <div class="split-media">
-        <Photo name="thenu-design-teal-and-red-organza-gowns-duo" locale={locale} width={640} sizes="(min-width: 900px) 40vw, 92vw" />
-      </div>
-      <div class="split-text">
-        <h2>{col.madeToMeasureHeading}</h2>
-        <p class="lead">{col.madeToMeasure}</p>
-        <div class="actions">
-          <a class="button button-light" href={ROUTES.contact[locale]}>{ui.getInTouch}</a>
-          <a class="link-arrow" href={`${ROUTES.services[locale]}#${c.services[0].id}`}>{col.customDresses}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Thenu -->
-  <section class="section">
-    <div class="container split">
-      <div class="split-media">
-        <Photo name="thenu-fashion-designer-tampere-portrait" class="pos-top" locale={locale} width={640} sizes="(min-width: 900px) 40vw, 92vw" />
-      </div>
-      <div class="split-text">
-        <h2>{c.welcome.heading}</h2>
-        {c.welcome.body.map((p) => <p>{p}</p>)}
-        <p class="signature">{c.welcome.signature}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-tint">
-    <div class="container">
-      <header class="section-head">
-        <h2>{c.servicesHeading}</h2>
-        <p class="lead">{c.servicesLead}</p>
-      </header>
-      <ol class="cards" role="list">
-        {
-          c.services.map((s, i) => (
-            <li class="card">
-              <a href={`${ROUTES.services[locale]}#${s.id}`}>
-                <Photo name={s.photo} locale={locale} width={480} sizes="(min-width: 1100px) 260px, (min-width: 700px) 45vw, 92vw" />
-                <span class="card-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{s.title}</h3>
-                <p>{s.short}</p>
-                <span class="link-arrow">{ui.learnMore}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+    </ul>
   </section>
 
   <section class="section">
     <div class="container">
-      <h2 class="center">{c.valuesHeading}</h2>
-      <ol class="values" role="list">
+      <h2>{c.valuesHeading}</h2>
+      <ul class="columns" role="list">
         {
           c.values.map((v) => (
             <li>
@@ -181,32 +145,27 @@ const collectionUrl = `${ROUTES.portfolio[locale]}#collection-2026`;
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </section>
 
-  <section class="banner">
-    <Photo name="thenu-design-floral-dress-lupin-field-tampere" locale={locale} width={1920} sizes="100vw" class="banner-img" />
-    <div class="banner-card">
-      <h2>{c.mission.heading}</h2>
-      <p>{c.mission.text}</p>
+  <section class="block grey">
+    <Photo class="block-photo pos-top" name="thenu-fashion-designer-seated-portrait" locale={locale} width={960} sizes="(min-width: 900px) 50vw, 100vw" />
+    <div class="block-text">
+      <h2>{c.welcome.heading}</h2>
+      {c.welcome.body.map((p) => <p>{p}</p>)}
+      <p><a href={ROUTES.about[locale]}>{PAGES.about[locale].h1}</a></p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container split split-reverse">
-      <div class="split-media">
-        <Photo name="thenu-design-lilac-floral-ruffle-mini-dress" locale={locale} width={640} sizes="(min-width: 900px) 40vw, 92vw" />
-      </div>
-      <div class="split-text">
-        <h2>{c.local.heading}</h2>
-        <p>{c.local.text}</p>
-        <p>
-          <a class="link-arrow" href={SITE.social.instagram} target="_blank" rel="noopener">
-            {ui.followInstagram} {SITE.instagramHandle}
-          </a>
-        </p>
-      </div>
+  <section class="block flip lupin on-colour">
+    <Photo class="block-photo pos-left" name="thenu-design-lilac-dress-among-lupins" locale={locale} width={960} sizes="(min-width: 900px) 90vw, 100vw" />
+    <div class="block-text">
+      <h2>{c.local.heading}</h2>
+      <p class="lead">{c.local.text}</p>
+      <p>
+        <a href={SITE.social.instagram} target="_blank" rel="noopener">{ui.followInstagram}</a>
+      </p>
     </div>
   </section>
 
@@ -214,9 +173,15 @@ const collectionUrl = `${ROUTES.portfolio[locale]}#collection-2026`;
 </Base>
 
 <script>
-  // Lookbook arrow buttons scroll the track by roughly one card.
-  const track = document.querySelector<HTMLElement>('.lookbook-track');
-  const step = () => (track?.querySelector('li')?.getBoundingClientRect().width ?? 300) + 16;
-  document.querySelector('.lookbook-prev')?.addEventListener('click', () => track?.scrollBy({ left: -step(), behavior: 'smooth' }));
-  document.querySelector('.lookbook-next')?.addEventListener('click', () => track?.scrollBy({ left: step(), behavior: 'smooth' }));
+  // The hero panel takes the colour of the open look.
+  const hero = document.querySelector<HTMLElement>('.rail-hero');
+  const dress = () => hero?.style.setProperty('--fabric', hero.querySelector<HTMLInputElement>('input:checked')!.value);
+  hero?.addEventListener('change', dress);
+  dress(); // some browsers restore the last choice on reload
+
+  // Line-up buttons scroll by one look.
+  const lineup = document.querySelector<HTMLElement>('.lineup');
+  const move = (dir: number) => lineup?.scrollBy({ left: dir * (lineup.querySelector('li')?.offsetWidth ?? 300) });
+  document.querySelector('.lineup-prev')?.addEventListener('click', () => move(-1));
+  document.querySelector('.lineup-next')?.addEventListener('click', () => move(1));
 </script>

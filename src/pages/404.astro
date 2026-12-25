@@ -6,11 +6,10 @@ import { UI } from '../i18n/ui';
 ---
 
 <Base locale="en" title={`${UI.en.notFoundTitle} | ${UI.fi.notFoundTitle}`} noindex>
-  <PageHead locale="en" eyebrow="404" title={UI.en.notFoundTitle} intro={UI.en.notFoundText} photos={['thenu-design-mustard-floral-dress-in-motion']}>
+  <PageHead locale="en" title={UI.en.notFoundTitle} intro={UI.en.notFoundText} photo="thenu-design-mustard-floral-dress-in-motion" fabric="mustard">
     <p><a class="button" href={ROUTES.home.en}>{UI.en.backHome}</a></p>
-    <hr />
     <h2 lang="fi">{UI.fi.notFoundTitle}</h2>
     <p lang="fi">{UI.fi.notFoundText}</p>
-    <p lang="fi"><a class="link-arrow" href={ROUTES.home.fi}>{UI.fi.backHome}</a></p>
+    <p lang="fi"><a href={ROUTES.home.fi}>{UI.fi.backHome}</a></p>
   </PageHead>
 </Base>

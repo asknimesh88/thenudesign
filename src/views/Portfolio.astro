@@ -50,20 +50,19 @@ const schema = await Promise.all(
 ---
 
 <Base locale={locale} route="portfolio" image="thenu-design-2026-collection-group" schema={schema}>
-  <PageHead locale={locale} eyebrow={page.eyebrow} title={page.h1} intro={page.intro} photos={['thenu-design-2026-collection-group', 'thenu-design-floral-dress-blue-tulle-skirt-lupins']} />
+  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" fabric="red" />
 
   {
-    order.map((id, i) => (
-      <section class:list={['section', { 'section-dark': i === 0 }]} id={id}>
-        <div class="container">
-          <header class="section-head">
-            <h2>{c.portfolio.collections[id].heading}</h2>
+    order.map((id) => (
+      <section class={id === 'collection-2026' ? 'studio' : undefined} id={id}>
+        <header class="container collection-head">
+          <h2>{c.portfolio.collections[id].heading}</h2>
+          <div>
             <p class="lead">{c.portfolio.collections[id].text}</p>
             {
               CREDITS[id] && (
                 <p class="credit">
-                  <span class="credit-label">{ui.photography}</span>
-                  <span class="credit-name">{CREDITS[id]!.name}</span>
+                  {ui.photography}: {CREDITS[id]!.name}
                   {CREDITS[id]!.instagram && (
                     <a href={CREDITS[id]!.instagram} target="_blank" rel="noopener">
                       Instagram {CREDITS[id]!.instagramHandle}
@@ -80,25 +79,26 @@ const schema = await Promise.all(
             {
               MAKEUP[id] && (
                 <p class="credit">
-                  <span class="credit-label">{ui.makeup}</span>
-                  <span class="credit-name">{MAKEUP[id]!.name}</span>
+                  {ui.makeup}: {MAKEUP[id]!.name}
                 </p>
               )
             }
-          </header>
+          </div>
+        </header>
+        <div class={id === 'collection-2026' ? undefined : 'container gallery-end'}>
           <Gallery photos={collection(id)} locale={locale} />
         </div>
       </section>
     ))
   }
 
-  <section class="cta-band">
-    <div class="container narrow center">
+  <section class="cta">
+    <div class="container">
       <h2>{c.portfolio.ctaHeading}</h2>
       <p class="lead">{c.portfolio.ctaText}</p>
-      <div class="actions center">
+      <div class="actions">
         <a class="button" href={ROUTES.contact[locale]}>{ui.getInTouch}</a>
-        <a class="link-arrow" href={ROUTES.services[locale]}>{ui.allServices}</a>
+        <a href={ROUTES.services[locale]}>{ui.allServices}</a>
       </div>
     </div>
   </section>

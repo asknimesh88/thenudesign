@@ -24,9 +24,9 @@ const items = await Promise.all(
 <ul class="gallery" role="list">
   {
     items.map(({ photo, large }) => (
-      <li>
+      <li class:list={{ wide: photo.src.width > photo.src.height }}>
         <a href={large.src} class="gallery-item" data-lightbox data-alt={photo.alt[locale]} aria-label={`${ui.enlarge}: ${photo.alt[locale]}`}>
-          <Photo name={photo.key} locale={locale} width={640} sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 92vw" />
+          <Photo name={photo.key} locale={locale} width={640} sizes="(min-width: 1000px) 33vw, 50vw" />
         </a>
       </li>
     ))

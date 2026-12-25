@@ -1,8 +1,7 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource-variable/jost';
+import '@fontsource/abhaya-libre/400.css';
+import '@fontsource/abhaya-libre/800.css';
+import '@fontsource-variable/finlandica';
 import '../styles/global.css';
 import { SITE, type Locale } from '../site.config';
 import { ROUTES, type RouteKey } from '../i18n/routes';
@@ -83,7 +82,7 @@ const jsonLd = route ? pageSchema({ route, locale, title, description, image, pe
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <meta name="theme-color" content="#f7f3ee" />
+    <meta name="theme-color" content="#ffffff" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
