@@ -7,7 +7,7 @@
 :root {
   /* Fabrics, sampled from the photos and darkened where white text sits on them. */
   --cobalt: #28319b;
-  --red: #8c1322;
+  --lace: #09abe4; /* the blue butterfly lace: bright, so it takes dark text */
   --petrol: #0b4b4a;
   --mustard: #865409;
   --raspberry: #a01f5c;
@@ -136,7 +136,8 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
    (open look plus four small ones beside it); above that the closed looks are strips, each
    at least as wide as its model's head (--w) and centred on it (--x). */
 
-.rail-hero { display: grid; container-type: inline-size; background: var(--fabric); color: #fff; transition: background-color 0.5s; }
+.rail-hero { display: grid; container-type: inline-size; background: var(--fabric); color: #fff; transition: background-color 0.5s, color 0.5s; }
+.rail-hero:has(.look:first-of-type :checked) { color: var(--ink); }
 .rail-text { padding: clamp(2rem, 5vw, 4rem) var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
 .rail-text h1 { margin-bottom: 0.35em; font-size: clamp(2rem, 11vw, 3.4rem); }
 .rail-tagline { font: 400 clamp(1.5rem, 2vw, 1.9rem)/1.15 var(--display); margin-bottom: 0.7em; }
