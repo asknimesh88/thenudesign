@@ -18,12 +18,14 @@ const { locale } = Astro.props;
 const page = PAGES.portfolio[locale];
 const c = CONTENT[locale];
 const ui = UI[locale];
-const order: Collection[] = ['collection-2026', 'forest', 'butterfly-lace', 'summer-2025'];
+const order: Collection[] = ['collection-2026', 'forest', 'butterfly-lace', 'painted', 'bridal', 'summer-2025'];
 // Background of each section, matched to its photos.
 const looks: Partial<Record<Collection, string>> = {
   'collection-2026': 'studio',
   forest: 'fabric petrol on-colour',
   'butterfly-lace': 'fabric sand',
+  painted: 'fabric lilac',
+  bridal: 'fabric leaf',
 };
 const url = abs(ROUTES.portfolio[locale]);
 
@@ -56,7 +58,7 @@ const schema = await Promise.all(
 ---
 
 <Base locale={locale} route="portfolio" image="thenu-design-2026-collection-group-back-view" schema={schema}>
-  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" whole fabric="red">
+  <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" whole fabric="black">
     <nav class="jump" aria-label={page.eyebrow}>
       {order.map((id) => <a href={`#${id}`}>{c.portfolio.collections[id].heading}</a>)}
     </nav>

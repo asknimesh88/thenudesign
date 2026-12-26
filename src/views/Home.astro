@@ -25,9 +25,9 @@ const ui = UI[locale];
 const rail = [
   { name: 'thenu-design-red-gown-blue-butterfly-lace-stone-arch', fabric: 'var(--red)', x: 49, w: 14 },
   { name: 'thenu-design-olive-lace-gown-forest-shade', fabric: 'var(--petrol)', x: 60.5, w: 14.5 },
+  { name: 'thenu-design-gold-organza-skirt-ruffled-top', fabric: 'var(--mustard)', x: 39.5, w: 15.5 },
+  { name: 'thenu-design-white-lace-bridal-look-side-view', fabric: 'var(--moss)', x: 37.5, w: 13.5 },
   { name: 'thenu-design-cobalt-blue-strapless-gown-floral-applique', fabric: 'var(--cobalt)', x: 42.5, w: 13 },
-  { name: 'thenu-design-mustard-floral-dress-in-motion', fabric: 'var(--mustard)', x: 43, w: 13 },
-  { name: 'thenu-design-pink-bronze-draped-gown-tulle-collar', fabric: 'var(--raspberry)', x: 45, w: 16 },
 ].map((look) => {
   const { src, collection } = photo(look.name);
   return { ...look, r: (src.width / src.height).toFixed(3), credit: CREDITS[collection], makeup: MAKEUP[collection] };
@@ -51,6 +51,26 @@ const newest: { id: Collection; look: string; photos: string[] }[] = [
       'thenu-design-olive-lace-gown-forest-stream',
       'thenu-design-olive-lace-gown-forest-rock',
       'thenu-design-olive-lace-gown-stream-water',
+    ],
+  },
+  {
+    id: 'painted',
+    look: 'lilac',
+    photos: [
+      'thenu-design-yellow-painted-dress-terracotta-cape',
+      'thenu-design-painted-wrap-top-coral-cape',
+      'thenu-design-mint-gown-gold-painted-ruffle',
+      'thenu-design-green-pleated-gown-painted-train',
+    ],
+  },
+  {
+    id: 'bridal',
+    look: 'leaf',
+    photos: [
+      'thenu-design-ivory-bridal-gown-red-barn',
+      'thenu-design-white-lace-bridal-look-gold-jewellery',
+      'thenu-design-white-lace-bridal-look-horse',
+      'thenu-design-white-lace-bridal-look-horse-portrait',
     ],
   },
 ];

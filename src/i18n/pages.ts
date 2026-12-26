@@ -96,20 +96,20 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     en: {
       title: 'Portfolio – Gowns & Summer Dresses | Thenu, Tampere',
       description:
-        'Gowns and dresses designed by Thenu in Tampere: a red gown with butterfly lace, an olive gown in the forest, the 2026 collection and summer dresses.',
+        'Gowns and dresses designed by Thenu in Tampere: butterfly lace, bridal looks, hand-painted pieces, the 2026 collection and summer dresses.',
       eyebrow: 'Portfolio',
       h1: 'Designs by Thenu',
       intro:
-        'A selection of Thenu’s work, from dramatic gowns to colourful summer dresses. Every piece was designed in Tampere.',
+        'A selection of Thenu’s work, from dramatic gowns and bridal looks to hand-painted pieces and colourful summer dresses. Every piece was designed in Tampere.',
     },
     fi: {
       title: 'Portfolio – juhlapuvut ja kesämekot | Thenu, Tampere',
       description:
-        'Thenun Tampereella suunnittelemat juhlapuvut ja mekot: punainen perhospitsipuku, oliivinvihreä satiinipuku, Mallisto 2026 ja värikkäät kesämekot.',
+        'Thenun Tampereella suunnittelemat juhlapuvut ja mekot: perhospitsiä, morsiusasuja, käsin maalattuja vaatteita, Mallisto 2026 ja kesämekkoja.',
       eyebrow: 'Portfolio',
       h1: 'Thenun suunnittelemia vaatteita',
       intro:
-        'Valikoima Thenun töitä näyttävistä juhlapuvuista värikkäisiin kesämekkoihin. Jokainen vaate on suunniteltu Tampereella.',
+        'Valikoima Thenun töitä: näyttäviä juhlapukuja, morsiusasuja, käsin maalattuja vaatteita ja värikkäitä kesämekkoja. Jokainen vaate on suunniteltu Tampereella.',
     },
   },
   contact: {

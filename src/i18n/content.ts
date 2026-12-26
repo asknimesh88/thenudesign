@@ -205,6 +205,14 @@ const en = {
         heading: 'Butterfly Lace',
         text: 'A red gown with wide sleeves and drapes in blue butterfly lace, photographed among granite walls and steps in early spring.',
       },
+      painted: {
+        heading: 'Painted by Hand',
+        text: 'Gowns, capes and menswear finished with brushstrokes, drawn lines and painted flowers, photographed in the studio.',
+      },
+      bridal: {
+        heading: 'Bridal White',
+        text: 'A white lace bridal look in Sri Lankan style and an ivory gown with a long train, photographed with a white horse in the countryside. A black menswear look completes the set.',
+      },
       'summer-2025': {
         heading: 'Summer collection',
         text: 'Light, colourful dresses and two-piece sets in floral prints, photographed among lupins and old walls on a Finnish summer day.',
@@ -560,6 +568,14 @@ const fi: Content = {
       'butterfly-lace': {
         heading: 'Perhospitsiä',
         text: 'Punainen juhlapuku, jonka leveät hihat ja drapeeraukset ovat sinistä perhospitsiä. Kuvattu graniittiseinien ja kiviportaiden keskellä varhain keväällä.',
+      },
+      painted: {
+        heading: 'Käsin maalattua',
+        text: 'Juhlapukuja, viittoja ja miesten asuja, joita koristavat siveltimenvedot, piirretyt viivat ja maalatut kukat. Kuvattu studiossa.',
+      },
+      bridal: {
+        heading: 'Morsiusvalkoista',
+        text: 'Valkoinen pitsinen morsiusasu srilankalaiseen tyyliin ja norsunluunvalkoinen puku pitkällä laahuksella, kuvattuna valkoisen hevosen kanssa maaseudulla. Sarjan täydentää miesten musta asu.',
       },
       'summer-2025': {
         heading: 'Kesämallisto',

@@ -11,7 +11,7 @@ import type { Locale } from '../site.config';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/**/*.jpg', { eager: true });
 
-export type Collection = 'collection-2026' | 'summer-2025' | 'forest' | 'butterfly-lace' | 'portrait';
+export type Collection = 'collection-2026' | 'summer-2025' | 'forest' | 'butterfly-lace' | 'painted' | 'bridal' | 'portrait';
 
 interface PhotoInfo {
   collection: Collection;
@@ -392,6 +392,199 @@ const INFO: Record<string, PhotoInfo> = {
       fi: 'Punainen juhlapuku sinisillä perhospitsidrapeerauksilla, istuva asento graniittimuurilla tuulessa',
     },
   },
+
+  // Album: hand-painted garments, studio shoot 2026
+  'thenu-design-gold-organza-skirt-ruffled-top': {
+    collection: 'painted',
+    alt: {
+      en: 'Gold organza skirt with a sweeping sheer train and a ruffled gold top',
+      fi: 'Kultainen organzahame läpikuultavalla laahuksella ja röyhelöity kultainen toppi',
+    },
+  },
+  'thenu-design-mint-gown-gold-painted-ruffle': {
+    collection: 'painted',
+    alt: {
+      en: 'Mint A-line gown with painted gold flowers, a gold shoulder ruffle and a gold hem',
+      fi: 'Mintunvihreä A-linjainen puku, maalattuja kultaisia kukkia, kultainen olkaröyhelö ja kultainen helma',
+    },
+  },
+  'thenu-design-painted-wrap-top-coral-cape': {
+    collection: 'painted',
+    alt: {
+      en: 'Hand-painted wrap top with a coral cape in motion over a dusty pink skirt',
+      fi: 'Käsin maalattu kietaisutoppi, liehuva korallinpunainen viitta ja vanha roosa hame',
+    },
+  },
+  'thenu-design-yellow-painted-dress-terracotta-cape': {
+    collection: 'painted',
+    alt: {
+      en: 'Yellow mini dress with bright painted brushstrokes, worn with a terracotta and turquoise cape',
+      fi: 'Keltainen minimekko värikkäillä siveltimenvedoilla sekä terrakotan ja turkoosin värinen viitta',
+    },
+  },
+  'thenu-design-green-pleated-gown-painted-train': {
+    collection: 'painted',
+    alt: {
+      en: 'Green pleated gown with a leaf shoulder detail and a long painted beige train',
+      fi: 'Vihreä pliseerattu puku lehtikoristeisella olkaimella ja pitkällä maalatulla beigellä laahuksella',
+    },
+  },
+  'thenu-design-olive-and-mint-painted-gowns-duo': {
+    collection: 'painted',
+    alt: {
+      en: 'Two long gowns back to back: olive with a white collar, and mint with a gold ruffle',
+      fi: 'Kaksi pitkää pukua selätysten: oliivinvihreä valkoisella kauluksella ja mintunvihreä kultaröyhelöllä',
+    },
+  },
+  'thenu-design-white-dress-painted-ruffle-green-bow': {
+    collection: 'painted',
+    alt: {
+      en: 'White mini dress with one puff sleeve, a painted ruffle and a green velvet shoulder bow',
+      fi: 'Valkoinen minimekko yhdellä puhvihihalla, maalatulla röyhelöllä ja vihreällä samettirusetilla',
+    },
+  },
+  'thenu-design-cream-painted-tunic-burgundy-skirt': {
+    collection: 'painted',
+    alt: {
+      en: 'Long cream tunic with a painted hem and collar over a burgundy skirt, side view',
+      fi: 'Pitkä kermanvärinen tunika maalatulla helmalla ja kauluksella viininpunaisen hameen päällä, sivulta',
+    },
+  },
+  'thenu-design-green-crop-top-gold-painted-panel': {
+    collection: 'painted',
+    alt: {
+      en: 'Green cropped top and black trousers with a green panel of gold painted suns and stars',
+      fi: 'Vihreä napatoppi ja mustat housut, joissa vihreä paneeli kultaisin maalatuin auringoin ja tähdin',
+    },
+  },
+  'thenu-design-plum-waistcoat-painted-trousers': {
+    collection: 'painted',
+    alt: {
+      en: 'Menswear: plum waistcoat with a gold painted lapel and wide trousers with a painted panel',
+      fi: 'Miesten asu: luumunvärinen liivi kultamaalatulla kauluksella ja leveät housut maalatulla paneelilla',
+    },
+  },
+  'thenu-design-painted-menswear-trio': {
+    collection: 'painted',
+    alt: {
+      en: 'Three hand-painted menswear looks: a colour-block shirt, a fringed black shirt and a plum waistcoat',
+      fi: 'Kolme käsin maalattua miesten asua: kaksivärinen paita, hapsukoristeinen musta paita ja luumunvärinen liivi',
+    },
+  },
+  'thenu-design-red-corset-grey-painted-train': {
+    collection: 'painted',
+    alt: {
+      en: 'Red corset with a short grey skirt and a long hand-painted train, side view',
+      fi: 'Punainen korsetti, lyhyt harmaa hame ja pitkä käsin maalattu laahus, sivulta',
+    },
+  },
+  'thenu-design-painted-top-pink-skirt-coral-cape': {
+    collection: 'painted',
+    alt: {
+      en: 'Painted wrap top, dusty pink skirt with a slit and a long coral cape',
+      fi: 'Maalattu kietaisutoppi, halkiollinen vanha roosa hame ja pitkä korallinpunainen viitta',
+    },
+  },
+  'thenu-design-olive-dress-flower-painted-collar': {
+    collection: 'painted',
+    alt: {
+      en: 'Draped olive dress with a cream collar panel painted with flowers',
+      fi: 'Drapeerattu oliivinvihreä mekko, jonka kermanväriseen kauluspaneeliin on maalattu kukkia',
+    },
+  },
+  'thenu-design-turquoise-ruffle-back-gown': {
+    collection: 'painted',
+    alt: {
+      en: 'Back view of a turquoise gown with a ruffled open back and a terracotta drape',
+      fi: 'Turkoosi puku takaa: röyhelöity avoin selkä ja terrakotanvärinen drapeeraus',
+    },
+  },
+  'thenu-design-white-dress-drawn-puff-sleeve': {
+    collection: 'painted',
+    alt: {
+      en: 'Puff sleeve of a white dress covered in colourful hand-drawn lines and flowers',
+      fi: 'Valkoisen mekon puhvihiha, jota peittävät värikkäät käsin piirretyt viivat ja kukat',
+    },
+  },
+
+  // Album: bridal looks and a black menswear outfit, photographed in the countryside
+  'thenu-design-white-lace-bridal-look-horse': {
+    collection: 'bridal',
+    alt: {
+      en: 'White lace bridal look with gold jewellery and a long lace train, beside a white horse in a field',
+      fi: 'Valkoinen pitsinen morsiusasu kultakoruilla ja pitkällä pitsilaahuksella valkoisen hevosen vierellä pellolla',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-side-view': {
+    collection: 'bridal',
+    alt: {
+      en: 'White bridal look with puff sleeves, a lace front panel and layered gold necklaces, side view',
+      fi: 'Valkoinen morsiusasu puhvihihoilla, pitsipaneelilla ja kerroksellisilla kultakaulakoruilla, sivulta',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-field': {
+    collection: 'bridal',
+    alt: {
+      en: 'White lace bridal look with puff sleeves and a lace train falling from the shoulder',
+      fi: 'Valkoinen pitsinen morsiusasu puhvihihoilla ja olkapäältä laskeutuvalla pitsilaahuksella',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-horse-portrait': {
+    collection: 'bridal',
+    alt: {
+      en: 'Lace bodice of the white bridal look with a gold headpiece and necklaces, beside a white horse',
+      fi: 'Valkoisen morsiusasun pitsiyläosa, kultainen otsakoru ja kaulakorut valkoisen hevosen vierellä',
+    },
+  },
+  'thenu-design-ivory-bridal-gown-red-barn': {
+    collection: 'bridal',
+    alt: {
+      en: 'Ivory bridal gown with a long chiffon train beside a white horse at a red barn',
+      fi: 'Norsunluunvalkoinen hääpuku pitkällä laahuksella valkoisen hevosen vierellä punaisen ladon edessä',
+    },
+  },
+  'thenu-design-ivory-bridal-gown-train-horse': {
+    collection: 'bridal',
+    alt: {
+      en: 'Ivory bridal gown with its sheer train spread on the ground, next to a white horse',
+      fi: 'Norsunluunvalkoinen hääpuku, jonka läpikuultava laahus levittäytyy maahan, vierellä valkoinen hevonen',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-gold-jewellery': {
+    collection: 'bridal',
+    alt: {
+      en: 'White lace bridal look with puff sleeves, a peplum waist and traditional gold jewellery',
+      fi: 'Valkoinen pitsinen morsiusasu puhvihihoilla, peplum-vyötäröllä ja perinteisillä kultakoruilla',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-detail': {
+    collection: 'bridal',
+    alt: {
+      en: 'Close-up of the white lace bridal skirt with scalloped trim and a gold hand ornament',
+      fi: 'Lähikuva valkoisesta pitsisestä morsiushameesta, aaltoreunasta ja kultaisesta käsikorusta',
+    },
+  },
+  'thenu-design-white-lace-bridal-look-landscape': {
+    collection: 'bridal',
+    alt: {
+      en: 'White lace bridal look with a long train, standing with a white horse in an open field',
+      fi: 'Valkoinen pitsinen morsiusasu pitkällä laahuksella valkoisen hevosen vierellä avoimella pellolla',
+    },
+  },
+  'thenu-design-black-tunic-textured-collar-guitar': {
+    collection: 'bridal',
+    alt: {
+      en: 'Menswear: black sleeveless tunic with a textured collar and wide trousers, worn with a guitar',
+      fi: 'Miesten asu: musta hihaton tunika struktuurikauluksella ja leveät housut, kädessä kitara',
+    },
+  },
+  'thenu-design-black-tunic-wide-trousers-field': {
+    collection: 'bridal',
+    alt: {
+      en: 'Menswear: asymmetric black tunic with a ruffled collar and wide trousers in a stubble field',
+      fi: 'Miesten asu: epäsymmetrinen musta tunika röyhelökauluksella ja leveät housut sänkipellolla',
+    },
+  },
 };
 
 export interface Photo {
@@ -425,6 +618,17 @@ export const ALBUMS: Partial<Record<Collection, string[][]>> = {
   'butterfly-lace': [
     ['thenu-design-red-gown-blue-butterfly-lace-butterfly', 'thenu-design-red-gown-blue-butterfly-lace-stone-arch', 'thenu-design-red-gown-blue-butterfly-lace-profile', 'thenu-design-red-gown-blue-butterfly-lace-back-view'],
     ['thenu-design-red-gown-blue-butterfly-lace-frozen-flower', 'thenu-design-red-gown-blue-butterfly-lace-granite-steps', 'thenu-design-red-gown-blue-butterfly-lace-steps-smiling', 'thenu-design-red-gown-blue-butterfly-lace-wind'],
+  ],
+  painted: [
+    ['thenu-design-gold-organza-skirt-ruffled-top', 'thenu-design-mint-gown-gold-painted-ruffle', 'thenu-design-painted-wrap-top-coral-cape', 'thenu-design-yellow-painted-dress-terracotta-cape'],
+    ['thenu-design-green-pleated-gown-painted-train', 'thenu-design-olive-and-mint-painted-gowns-duo', 'thenu-design-white-dress-painted-ruffle-green-bow', 'thenu-design-cream-painted-tunic-burgundy-skirt'],
+    ['thenu-design-green-crop-top-gold-painted-panel', 'thenu-design-plum-waistcoat-painted-trousers', 'thenu-design-painted-menswear-trio', 'thenu-design-red-corset-grey-painted-train'],
+    ['thenu-design-painted-top-pink-skirt-coral-cape', 'thenu-design-olive-dress-flower-painted-collar', 'thenu-design-turquoise-ruffle-back-gown', 'thenu-design-white-dress-drawn-puff-sleeve'],
+  ],
+  bridal: [
+    ['thenu-design-white-lace-bridal-look-horse', 'thenu-design-white-lace-bridal-look-side-view', 'thenu-design-white-lace-bridal-look-field', 'thenu-design-white-lace-bridal-look-horse-portrait'],
+    ['thenu-design-ivory-bridal-gown-red-barn', 'thenu-design-ivory-bridal-gown-train-horse', 'thenu-design-white-lace-bridal-look-gold-jewellery', 'thenu-design-white-lace-bridal-look-detail'],
+    ['thenu-design-white-lace-bridal-look-landscape', 'thenu-design-black-tunic-textured-collar-guitar', 'thenu-design-black-tunic-wide-trousers-field'],
   ],
 };
 
@@ -484,4 +688,5 @@ export const CREDITS: Partial<Record<Collection, Photographer>> = {
   'collection-2026': DULKITH,
   'summer-2025': DULKITH,
   forest: { name: 'Tharinda Hettiarachchi' }, // from the camera files
+  bridal: { name: 'Oshada Jay' }, // from the signature on the photos
 };
