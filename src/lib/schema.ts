@@ -30,12 +30,12 @@ function postalAddress() {
 function business(locale: Locale, image?: string) {
   const c = CONTENT[locale];
   return {
-    '@type': 'ProfessionalService',
+    '@type': 'LocalBusiness',
     '@id': ids.business,
     name: SITE.name,
     alternateName: [SITE.brand, 'Tikki ja tyyli Thenu', 'Thenu Design'],
     url: abs(ROUTES.home[locale]),
-    description: PAGES.home[locale].description,
+    description: UI[locale].footerTagline,
     slogan: locale === 'fi' ? 'Tikki ja tyyli' : 'Stitch and style',
     email: SITE.email,
     ...(SITE.phone && { telephone: SITE.phone }),
@@ -59,29 +59,30 @@ function business(locale: Locale, image?: string) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: c.servicesHeading,
-      itemListElement: c.services.map((s) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
+      itemListElement: [
+        ...c.services.map((s) => ({
           name: s.title,
           description: s.short,
           url: `${abs(ROUTES.services[locale])}#${s.id}`,
-        },
-      })),
+        })),
+        { name: PAGES.rental[locale].h1, description: PAGES.rental[locale].description, url: abs(ROUTES.rental[locale]) },
+      ].map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', ...service } })),
     },
     sameAs,
   };
 }
 
-function person(image?: string) {
+function person(locale: Locale, image?: string) {
   return {
     '@type': 'Person',
     '@id': ids.person,
     name: SITE.designer,
     ...(image && { image: abs(image) }),
-    jobTitle: 'Fashion Designer',
+    jobTitle: locale === 'fi' ? 'Muotisuunnittelija' : 'Fashion Designer',
     description:
-      'Fashion designer and tailor in Tampere, Finland, with more than 10 years of experience in fashion design and tailoring.',
+      locale === 'fi'
+        ? 'Tamperelainen muotisuunnittelija ja ompelija, jolla on yli 10 vuoden kokemus muotisuunnittelusta ja ompelusta.'
+        : 'Fashion designer and tailor in Tampere, Finland, with more than 10 years of experience in fashion design and tailoring.',
     worksFor: { '@id': ids.business },
     homeLocation: { '@type': 'Place', name: 'Tampere, Finland' },
     address: postalAddress(),
@@ -94,17 +95,20 @@ function website() {
   return {
     '@type': 'WebSite',
     '@id': ids.website,
-    url: SITE.url,
-    name: SITE.brand,
-    alternateName: SITE.name,
+    url: abs('/'),
+    // Same as og:site_name and the name in the header, so Google shows one site name.
+    name: SITE.name,
+    alternateName: [SITE.brand, 'Thenu Design', new URL(SITE.url).hostname],
     inLanguage: ['en', 'fi'],
     publisher: { '@id': ids.business },
   };
 }
 
 function breadcrumbs(route: RouteKey, locale: Locale) {
-  const items = [{ name: UI[locale].nav.home, url: ROUTES.home[locale] }];
-  if (route !== 'home') items.push({ name: UI[locale].nav[route], url: ROUTES[route][locale] });
+  const items = [
+    { name: UI[locale].nav.home, url: ROUTES.home[locale] },
+    { name: UI[locale].nav[route], url: ROUTES[route][locale] },
+  ];
   return {
     '@type': 'BreadcrumbList',
     '@id': `${abs(ROUTES[route][locale])}#breadcrumb`,
@@ -123,6 +127,14 @@ const PAGE_TYPE: Partial<Record<RouteKey, string>> = {
   portfolio: 'CollectionPage',
 };
 
+/** What each page is mainly about, by @id. Pages not listed have no single main subject. */
+const MAIN_ENTITY: Partial<Record<RouteKey, (url: string) => string>> = {
+  home: () => ids.business,
+  about: () => ids.person,
+  contact: () => ids.business,
+  rental: (url) => `${url}#service`,
+};
+
 export function pageSchema(opts: {
   route: RouteKey;
   locale: Locale;
@@ -133,11 +145,14 @@ export function pageSchema(opts: {
   extra?: Record<string, unknown>[];
 }) {
   const url = abs(ROUTES[opts.route][opts.locale]);
+  const main = MAIN_ENTITY[opts.route]?.(url);
+  // Google needs at least two levels in a breadcrumb, so the home page has none.
+  const crumbs = opts.route !== 'home';
   return {
     '@context': 'https://schema.org',
     '@graph': [
       business(opts.locale, opts.image),
-      person(opts.personImage),
+      person(opts.locale, opts.personImage),
       website(),
       {
         '@type': PAGE_TYPE[opts.route] ?? 'WebPage',
@@ -148,10 +163,11 @@ export function pageSchema(opts: {
         inLanguage: UI[opts.locale].htmlLang,
         isPartOf: { '@id': ids.website },
         about: { '@id': ids.business },
-        breadcrumb: { '@id': `${url}#breadcrumb` },
+        ...(main && { mainEntity: { '@id': main } }),
+        ...(crumbs && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
         ...(opts.image && { primaryImageOfPage: { '@type': 'ImageObject', url: abs(opts.image) } }),
       },
-      breadcrumbs(opts.route, opts.locale),
+      ...(crumbs ? [breadcrumbs(opts.route, opts.locale)] : []),
       ...(opts.extra ?? []),
     ],
   };
@@ -182,7 +198,7 @@ export function gallerySchema(opts: {
     '@id': `${SITE.url}/#photographer-${opts.photographer.name.toLowerCase().replace(/[^a-z]+/g, '-')}`,
     name: opts.photographer.name,
     jobTitle: 'Photographer',
-    sameAs: opts.photographer.sameAs,
+    ...(opts.photographer.sameAs.length && { sameAs: opts.photographer.sameAs }),
   };
   return {
     '@type': 'ImageGallery',

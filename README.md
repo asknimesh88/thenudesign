@@ -42,9 +42,9 @@ Where things live:
 ## SEO on every page
 
 Title, meta description, canonical URL, `hreflang` (en, fi, x-default), Open Graph and Twitter
-cards, geo meta tags for Tampere, and one JSON-LD graph with `ProfessionalService` (Tampere
+cards, geo meta tags for Tampere, and one JSON-LD graph with `LocalBusiness` (Tampere
 address, service area), `Person`, `WebSite`, the page type (`AboutPage`, `ContactPage`, …) and
-`BreadcrumbList`. `robots.txt` and `sitemap.xml` are generated at build time.
+`BreadcrumbList` (not on the home page). `robots.txt` and `sitemap.xml` are generated at build time.
 
 ## Photos
 

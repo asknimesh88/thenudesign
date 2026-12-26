@@ -20,7 +20,8 @@ interface Props {
   title?: string;
   description?: string;
   /** Photo key (src/data/photos.ts) used for the 1200×630 social share image.
-   *  It gets cropped, so never use a photo of Thenu here. */
+   *  It gets cropped to a wide strip, so use a landscape photo that keeps heads and gowns in
+   *  view, and never a photo of Thenu. */
   image?: string;
   imageAlt?: string;
   noindex?: boolean;
@@ -28,7 +29,7 @@ interface Props {
 }
 
 const { locale, route, noindex = false, schema } = Astro.props;
-const imageKey = Astro.props.image ?? 'thenu-design-red-organza-gown-puff-sleeves-portrait';
+const imageKey = Astro.props.image ?? 'thenu-design-olive-lace-gown-forest-stream';
 const image = await ogImage(imageKey);
 const copy = route ? PAGES[route][locale] : undefined;
 const title = Astro.props.title ?? copy?.title ?? SITE.name;

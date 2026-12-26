@@ -18,7 +18,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     en: {
       title: 'Thenu – Fashion Designer & Custom Dresses in Tampere, Finland',
       description:
-        'Discover the 2026 collection by Tampere fashion designer Thenu: party dresses, gowns and everyday styles. Custom dresses, alterations and upcycling.',
+        'Thenu designs custom dresses and gowns in Tampere. See the new butterfly lace and forest gowns, the 2026 collection, alterations and dress rental.',
       eyebrow: 'The 2026 Collection · Tampere, Finland',
       h1: 'Timeless Elegance & Everyday Style',
       intro:
@@ -27,7 +27,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     fi: {
       title: 'Thenu – Muotisuunnittelija ja mittatilausmekot Tampereella',
       description:
-        'Tutustu tamperelaisen muotisuunnittelija Thenun Mallisto 2026 -kokoelmaan: juhlamekot, puvut ja arkityylit. Mittatilausmekot, muutostyöt ja upcycling.',
+        'Thenu suunnittelee mittatilausmekkoja ja juhlapukuja Tampereella. Katso uusi perhospitsipuku ja metsäkuvat, Mallisto 2026, muutostyöt ja mekkovuokraus.',
       eyebrow: 'Mallisto 2026 · Tampere',
       h1: 'Ajatonta eleganssia ja arjen tyyliä',
       intro:
@@ -96,7 +96,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     en: {
       title: 'Portfolio – Gowns & Summer Dresses | Thenu, Tampere',
       description:
-        'Browse Thenu’s collections: gowns in organza, satin and tulle, and colourful summer dresses photographed among Finnish lupins. Designed in Tampere.',
+        'Gowns and dresses designed by Thenu in Tampere: a red gown with butterfly lace, an olive gown in the forest, the 2026 collection and summer dresses.',
       eyebrow: 'Portfolio',
       h1: 'Designs by Thenu',
       intro:
@@ -105,7 +105,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     fi: {
       title: 'Portfolio – juhlapuvut ja kesämekot | Thenu, Tampere',
       description:
-        'Selaa Thenun mallistoja: juhlapukuja organzasta, satiinista ja tyllistä sekä värikkäitä kesämekkoja lupiinien keskellä. Suunniteltu Tampereella.',
+        'Thenun Tampereella suunnittelemat juhlapuvut ja mekot: punainen perhospitsipuku, oliivinvihreä satiinipuku, Mallisto 2026 ja värikkäät kesämekot.',
       eyebrow: 'Portfolio',
       h1: 'Thenun suunnittelemia vaatteita',
       intro:
@@ -116,7 +116,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     en: {
       title: 'Contact Thenu | Fashion Designer & Tailor in Tampere',
       description:
-        'Get in touch with Thenu in Tampere about a custom dress, alterations or upcycling. Email dilkienoka@gmail.com or send a message on Instagram.',
+        'Contact fashion designer Thenu in Tampere about a custom dress, clothing alterations, upcycling or dress rental. Send an email or Instagram message.',
       eyebrow: 'Contact',
       h1: 'Get in touch',
       intro:
@@ -125,7 +125,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
     fi: {
       title: 'Ota yhteyttä | Thenu, muotisuunnittelija Tampere',
       description:
-        'Ota yhteyttä Thenuun Tampereella mittatilausmekoista, korjaus- ja muutostöistä tai upcyclingista. Sähköposti dilkienoka@gmail.com tai viesti Instagramissa.',
+        'Ota yhteyttä muotisuunnittelija Thenuun Tampereella: mittatilausmekot, korjaus- ja muutostyöt, upcycling ja mekkovuokraus. Sähköposti tai Instagram.',
       eyebrow: 'Yhteystiedot',
       h1: 'Ota yhteyttä',
       intro:

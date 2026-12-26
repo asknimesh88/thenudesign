@@ -55,7 +55,7 @@ const schema = await Promise.all(
 );
 ---
 
-<Base locale={locale} route="portfolio" image="thenu-design-2026-collection-group" schema={schema}>
+<Base locale={locale} route="portfolio" image="thenu-design-2026-collection-group-back-view" schema={schema}>
   <PageHead locale={locale} title={page.h1} intro={page.intro} photo="thenu-design-2026-collection-group" whole fabric="red">
     <nav class="jump" aria-label={page.eyebrow}>
       {order.map((id) => <a href={`#${id}`}>{c.portfolio.collections[id].heading}</a>)}

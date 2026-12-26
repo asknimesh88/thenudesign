@@ -60,8 +60,8 @@ const INFO: Record<string, PhotoInfo> = {
   'thenu-design-teal-halter-gown-front-slit': {
     collection: 'collection-2026',
     alt: {
-      en: 'Teal halter-neck gown with a front slit and red ruffle trim',
-      fi: 'Petroolinvärinen niskanauhallinen juhlapuku, jossa etuhalkio ja punainen röyhelökoriste',
+      en: 'Teal halter-neck gown with a front slit and plum ruffle trim',
+      fi: 'Petroolinvärinen niskanauhallinen juhlapuku, jossa etuhalkio ja luumunvärinen röyhelökoriste',
     },
   },
   'thenu-design-teal-halter-gown-back-bow': {
@@ -75,21 +75,21 @@ const INFO: Record<string, PhotoInfo> = {
     collection: 'collection-2026',
     alt: {
       en: 'Fitted teal gown with an asymmetric red draped shoulder',
-      fi: 'Vartalonmyötäinen petrooli juhlapuku, jossa epäsymmetrinen punainen olkadrapeeraus',
+      fi: 'Vartalonmyötäinen petroolinvärinen juhlapuku, jossa epäsymmetrinen punainen olkadrapeeraus',
     },
   },
   'thenu-design-teal-gown-red-shoulder-drape-side': {
     collection: 'collection-2026',
     alt: {
       en: 'Side view of the teal gown with red shoulder drape and floor-length skirt',
-      fi: 'Petrooli juhlapuku sivulta: punainen olkadrapeeraus ja maahan ulottuva helma',
+      fi: 'Petroolinvärinen juhlapuku sivulta: punainen olkadrapeeraus ja maahan ulottuva helma',
     },
   },
   'thenu-design-teal-and-red-organza-gowns-duo': {
     collection: 'collection-2026',
     alt: {
       en: 'Two gowns side by side: teal with a red drape and red organza with puff sleeves',
-      fi: 'Kaksi juhlapukua rinnakkain: petrooli punaisella drapeerauksella ja punainen organzapuku puhvihihoilla',
+      fi: 'Kaksi juhlapukua rinnakkain: petroolinvärinen puku punaisella drapeerauksella ja punainen organzapuku puhvihihoilla',
     },
   },
   'thenu-design-cobalt-blue-strapless-gown-floral-applique': {
@@ -123,15 +123,15 @@ const INFO: Record<string, PhotoInfo> = {
   'thenu-design-2026-collection-group-back-view': {
     collection: 'collection-2026',
     alt: {
-      en: 'The 2026 collection from behind, showing bows, open backs and trains',
-      fi: 'Mallisto 2026 takaa: rusetit, avoimet selät ja laahukset',
+      en: 'Six gowns from the 2026 collection, two seen from behind, with satin bows, open backs and draped skirts',
+      fi: 'Kuusi Mallisto 2026 -juhlapukua, kaksi takaa kuvattuna: satiinirusetit, avoimet selät ja drapeeratut helmat',
     },
   },
   'thenu-design-teal-and-red-gowns-trio': {
     collection: 'collection-2026',
     alt: {
       en: 'Three gowns from the collection: teal halter, teal and red, and red organza',
-      fi: 'Kolme mallistoon kuuluvaa juhlapukua: petrooli niskanauhallinen, petrooli-punainen ja punainen organza',
+      fi: 'Kolme malliston juhlapukua: petroolinvärinen niskanauhapuku, petroolin ja punaisen yhdistelmä ja punainen organzapuku',
     },
   },
   'thenu-design-plum-halter-gown-trio': {
@@ -189,21 +189,21 @@ const INFO: Record<string, PhotoInfo> = {
     collection: 'summer-2025',
     alt: {
       en: 'Floral bodice dress with a layered blue tulle skirt in a lupin meadow',
-      fi: 'Kukkakuvioinen mekko kerroksellisella sinisellä tylliskirtillä lupiininiityllä',
+      fi: 'Kukkakuvioinen mekko kerroksellisella sinisellä tyllihelmalla lupiininiityllä',
     },
   },
   'thenu-design-floral-dress-lupin-bouquet': {
     collection: 'summer-2025',
     alt: {
       en: 'Floral dress with a blue tulle skirt, holding a bouquet of lupins',
-      fi: 'Kukkakuvioinen mekko ja sininen tylliskirtti, sylissä lupiinikimppu',
+      fi: 'Kukkakuvioinen mekko sinisellä tyllihelmalla, sylissä lupiinikimppu',
     },
   },
   'thenu-design-cobalt-dress-grey-tulle-skirt': {
     collection: 'summer-2025',
     alt: {
       en: 'Cobalt blue dress with a voluminous grey tulle skirt, photographed outdoors',
-      fi: 'Koboltinsininen mekko ja runsas harmaa tylliskirtti ulkokuvauksessa',
+      fi: 'Koboltinsininen mekko runsaalla harmaalla tyllihelmalla, kuvattu ulkona',
     },
   },
   'thenu-design-brown-print-high-low-maxi-dress': {
@@ -279,8 +279,8 @@ const INFO: Record<string, PhotoInfo> = {
   'thenu-design-mint-floral-puff-sleeve-dress': {
     collection: 'summer-2025',
     alt: {
-      en: 'Mint green floral dress with pink puff sleeves',
-      fi: 'Mintunvihreä kukkakuvioinen mekko vaaleanpunaisilla puhvihihoilla',
+      en: 'Mint green floral dress with one off-the-shoulder puff sleeve and a pink bow strap',
+      fi: 'Mintunvihreä kukkakuvioinen mekko, jossa yksi puhvihiha ja vaaleanpunainen rusettiolkain',
     },
   },
   'thenu-design-green-leaf-print-summer-dress': {
