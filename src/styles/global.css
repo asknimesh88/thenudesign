@@ -382,8 +382,9 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 .footer-grid p { max-width: 34ch; margin: 1rem 0 0; }
 .footer-contact { font-style: normal; display: grid; gap: 0.4rem; align-content: start; justify-items: start; overflow-wrap: anywhere; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; align-content: start; }
-.site-footer .copyright { font-size: 1rem; max-width: none; }
-@media (min-width: 800px) { .footer-grid { grid-template-columns: 2fr 1.4fr 1fr 1fr; } .copyright { grid-column: 1 / -1; } }
+.footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 1rem; }
+.footer-end p { font-size: 1rem; max-width: none; margin: 0; }
+@media (min-width: 800px) { .footer-grid { grid-template-columns: 2fr 1.4fr 1fr 1fr; } .footer-end { grid-column: 1 / -1; } }
 
 @media (prefers-reduced-motion: reduce) {
   html, .lineup { scroll-behavior: auto; }

@@ -34,6 +34,9 @@ const ui = UI[locale];
       <li><a href={SITE.social.instagram} rel="me noopener" target="_blank">Instagram</a></li>
       <li><a href={SITE.social.facebook} rel="me noopener" target="_blank">Facebook</a></li>
     </ul>
-    <p class="copyright">© {new Date().getFullYear()} {SITE.brand}. {ui.rights}</p>
+    <div class="footer-end">
+      <p>© {new Date().getFullYear()} {SITE.brand}. {ui.rights}</p>
+      <p>{ui.siteCredit} <a href="https://thebeardguyllc.com" target="_blank" rel="noopener">The Beard Guy LLC</a></p>
+    </div>
   </div>
 </footer>
