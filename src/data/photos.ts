@@ -571,18 +571,25 @@ const INFO: Record<string, PhotoInfo> = {
       fi: 'Valkoinen pitsinen morsiusasu pitkällä laahuksella valkoisen hevosen vierellä avoimella pellolla',
     },
   },
+  'thenu-design-black-tunic-music-video-look': {
+    collection: 'bridal',
+    alt: {
+      en: 'Black tunic with a pointed front and a fabric flower collar, custom made for a music video, in an open field',
+      fi: 'Musiikkivideota varten tehty musta tunika, jossa on terävä etuhelma ja kangaskukkakaulus, avoimella pellolla',
+    },
+  },
   'thenu-design-black-tunic-textured-collar-guitar': {
     collection: 'bridal',
     alt: {
-      en: 'Menswear: black sleeveless tunic with a textured collar and wide trousers, worn with a guitar',
-      fi: 'Miesten asu: musta hihaton tunika struktuurikauluksella ja leveät housut, kädessä kitara',
+      en: 'Menswear custom made for a music video: black tunic with a fabric flower collar, worn with a guitar',
+      fi: 'Musiikkivideota varten tehty miesten asu: musta tunika kangaskukkakauluksella, kädessä kitara',
     },
   },
   'thenu-design-black-tunic-wide-trousers-field': {
     collection: 'bridal',
     alt: {
-      en: 'Menswear: asymmetric black tunic with a ruffled collar and wide trousers in a stubble field',
-      fi: 'Miesten asu: epäsymmetrinen musta tunika röyhelökauluksella ja leveät housut sänkipellolla',
+      en: 'Menswear: asymmetric black tunic with a fabric flower collar and wide trousers in a stubble field',
+      fi: 'Miesten asu: epäsymmetrinen musta tunika kangaskukkakauluksella ja leveät housut sänkipellolla',
     },
   },
 };
@@ -626,9 +633,10 @@ export const ALBUMS: Partial<Record<Collection, string[][]>> = {
     ['thenu-design-painted-top-pink-skirt-coral-cape', 'thenu-design-olive-dress-flower-painted-collar', 'thenu-design-turquoise-ruffle-back-gown', 'thenu-design-white-dress-drawn-puff-sleeve'],
   ],
   bridal: [
-    ['thenu-design-white-lace-bridal-look-horse', 'thenu-design-white-lace-bridal-look-side-view', 'thenu-design-white-lace-bridal-look-field', 'thenu-design-white-lace-bridal-look-horse-portrait'],
-    ['thenu-design-ivory-bridal-gown-red-barn', 'thenu-design-ivory-bridal-gown-train-horse', 'thenu-design-white-lace-bridal-look-gold-jewellery', 'thenu-design-white-lace-bridal-look-detail'],
-    ['thenu-design-white-lace-bridal-look-landscape', 'thenu-design-black-tunic-textured-collar-guitar', 'thenu-design-black-tunic-wide-trousers-field'],
+    ['thenu-design-white-lace-bridal-look-horse', 'thenu-design-white-lace-bridal-look-side-view', 'thenu-design-white-lace-bridal-look-field'],
+    ['thenu-design-white-lace-bridal-look-horse-portrait', 'thenu-design-white-lace-bridal-look-gold-jewellery', 'thenu-design-white-lace-bridal-look-detail'],
+    ['thenu-design-white-lace-bridal-look-landscape', 'thenu-design-ivory-bridal-gown-red-barn', 'thenu-design-ivory-bridal-gown-train-horse'],
+    ['thenu-design-black-tunic-music-video-look', 'thenu-design-black-tunic-textured-collar-guitar', 'thenu-design-black-tunic-wide-trousers-field'],
   ],
 };
 

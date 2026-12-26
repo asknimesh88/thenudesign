@@ -211,7 +211,7 @@ const en = {
       },
       bridal: {
         heading: 'Bridal White',
-        text: 'A white lace bridal look in Sri Lankan style and an ivory gown with a long train, photographed with a white horse in the countryside. A black menswear look completes the set.',
+        text: 'A white lace bridal look in Sri Lankan style and an ivory gown with a long train, photographed with a white horse in the countryside. The black menswear look with a collar of fabric flowers was custom designed for a music video.',
       },
       'summer-2025': {
         heading: 'Summer collection',
@@ -575,7 +575,7 @@ const fi: Content = {
       },
       bridal: {
         heading: 'Morsiusvalkoista',
-        text: 'Valkoinen pitsinen morsiusasu srilankalaiseen tyyliin ja norsunluunvalkoinen puku pitkällä laahuksella, kuvattuna valkoisen hevosen kanssa maaseudulla. Sarjan täydentää miesten musta asu.',
+        text: 'Valkoinen pitsinen morsiusasu srilankalaiseen tyyliin ja norsunluunvalkoinen puku pitkällä laahuksella, kuvattuna valkoisen hevosen kanssa maaseudulla. Miesten musta asu kangaskukkakauluksella on suunniteltu musiikkivideota varten.',
       },
       'summer-2025': {
         heading: 'Kesämallisto',
