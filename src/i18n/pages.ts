@@ -20,7 +20,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
       description:
         'Thenu designs custom dresses and gowns in Tampere. See the new butterfly lace and forest gowns, the 2026 collection, alterations and dress rental.',
       eyebrow: 'The 2026 Collection · Tampere, Finland',
-      h1: 'Timeless Elegance & Everyday Style',
+      h1: 'Custom Dresses & Gowns by Thenu, Tampere',
       intro:
         'Step into a world where fashion meets effortless grace. From show-stopping party dresses and refined occasion wear to chic casual styles for your everyday moments, our collection is thoughtfully crafted to elevate your wardrobe. Discover tailored silhouettes, premium craftsmanship, and designs that let your unique beauty shine for every occasion.',
     },
@@ -29,7 +29,7 @@ export const PAGES: Record<RouteKey, Record<Locale, PageCopy>> = {
       description:
         'Thenu suunnittelee mittatilausmekkoja ja juhlapukuja Tampereella. Katso uusi perhospitsipuku ja metsäkuvat, Mallisto 2026, muutostyöt ja mekkovuokraus.',
       eyebrow: 'Mallisto 2026 · Tampere',
-      h1: 'Ajatonta eleganssia ja arjen tyyliä',
+      h1: 'Thenun mittatilausmekot ja juhlapuvut Tampereella',
       intro:
         'Astu maailmaan, jossa muoti kohtaa vaivattoman sulokkuuden. Näyttävistä juhlamekoista ja hienostuneista juhla-asuista tyylikkäisiin arkiasuihin – mallistomme on huolella suunniteltu kohottamaan vaatekaappiasi. Löydä istuvat siluetit, laadukas käsityö ja mallit, jotka antavat ainutlaatuisen kauneutesi loistaa jokaisessa tilaisuudessa.',
     },

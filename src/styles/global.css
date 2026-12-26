@@ -137,7 +137,8 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 
 .rail-hero { display: grid; container-type: inline-size; background: var(--fabric); color: #fff; transition: background-color 0.5s; }
 .rail-text { padding: clamp(2rem, 5vw, 4rem) var(--gutter); display: flex; flex-direction: column; justify-content: flex-end; }
-.rail-text h1 { margin-bottom: 0.35em; }
+.rail-text h1 { margin-bottom: 0.35em; font-size: clamp(2rem, 11vw, 3.4rem); }
+.rail-tagline { font: 400 clamp(1.5rem, 2vw, 1.9rem)/1.15 var(--display); margin-bottom: 0.7em; }
 /* All credits share one cell, so the panel keeps its height when the look changes. */
 .rail-credits { display: grid; margin-top: 1.75rem; }
 .rail-credit { grid-area: 1 / 1; margin: 0; font-size: 1rem; }
@@ -151,9 +152,9 @@ h3 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); letter-spacing: -0.01em; }
 .look picture, .look img { height: 100%; width: 100%; }
 .look img { object-fit: cover; }
 @media (min-width: 1024px) {
-  .rail-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: clamp(560px, 100svh - var(--header), min(1000px, 55vw)); }
+  .rail-hero { grid-template-columns: max(41.67%, (100% - var(--max)) / 2 + 500px) minmax(0, 1fr); /* very wide screens: room for the heading */ min-height: clamp(560px, 100svh - var(--header), min(1000px, 55vw)); }
   .rail-text { padding-left: var(--edge); }
-  .rail-text h1 { font-size: clamp(3rem, min(5vw, 11svh), 4.7rem); }
+  .rail-text h1 { font-size: clamp(2.6rem, min(4.2vw, 8svh), 4rem); }
   .rail-stage { order: 0; container-type: size; }
   .rail { display: flex; width: auto; height: 100%; aspect-ratio: auto; }
   .look { flex: 1 0 calc(var(--w) * 1cqh); transition: flex 0.5s cubic-bezier(0.3, 0, 0.1, 1); }
